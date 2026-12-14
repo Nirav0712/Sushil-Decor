@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /company/
+Disallow: /config/
+Disallow: /includes/
+Disallow: /database/
+Disallow: /cron/
+Disallow: /api/
+
+Sitemap: /sitemap.xml
+

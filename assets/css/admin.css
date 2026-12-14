@@ -1,0 +1,333 @@
+/* ============================================================================
+   Sushil Decor - Phase 02 Super Admin Bright SaaS Dashboard Theme
+   ============================================================================ */
+
+:root {
+    --sd-adm-bg: #f8f7f4;
+    --sd-adm-surface: #ffffff;
+    --sd-adm-subtle: #f3f1ec;
+    --sd-adm-ink: #18181b;
+    --sd-adm-muted: #64748b;
+    --sd-adm-border: #e7e5e4;
+    --sd-adm-accent: #b5945b;
+    --sd-adm-accent-dark: #8c6f3d;
+    --sd-adm-accent-soft: #f7f1e5;
+    --sd-adm-sidebar-w: 266px;
+    --sd-adm-sidebar-collapsed: 76px;
+    --sd-adm-shadow: 0 1px 3px rgba(24, 24, 27, 0.04), 0 6px 20px rgba(24, 24, 27, 0.03);
+    --sd-adm-shadow-hover: 0 4px 12px rgba(24, 24, 27, 0.06), 0 12px 28px rgba(24, 24, 27, 0.05);
+}
+
+body.sd-admin-body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--sd-adm-bg);
+    color: var(--sd-adm-ink);
+    font-size: 0.92rem;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.sd-admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sd-sidebar {
+    width: var(--sd-adm-sidebar-w);
+    background-color: var(--sd-adm-surface);
+    border-right: 1px solid var(--sd-adm-border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    transition: width 0.22s ease;
+    z-index: 1030;
+}
+
+.sd-sidebar-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0.75rem;
+}
+
+.sd-sidebar-scroll::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sd-sidebar-scroll::-webkit-scrollbar-thumb {
+    background: #e2dfd9;
+    border-radius: 99px;
+}
+
+.sd-sidebar-group-label {
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    padding: 0.75rem 0.75rem 0.35rem;
+    white-space: nowrap;
+}
+
+.sd-nav-item-link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.56rem 0.78rem;
+    border-radius: 10px;
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.855rem;
+    font-weight: 500;
+    transition: background-color 0.16s ease, color 0.16s ease;
+    white-space: nowrap;
+    margin-bottom: 2px;
+}
+
+.sd-nav-item-link:hover {
+    background-color: var(--sd-adm-subtle);
+    color: var(--sd-adm-ink);
+}
+
+.sd-nav-item-link.active {
+    background-color: var(--sd-adm-accent-soft);
+    color: var(--sd-adm-ink);
+    font-weight: 600;
+}
+
+.sd-nav-item-link.active i,
+.sd-nav-item-link.active svg {
+    color: var(--sd-adm-accent-dark);
+}
+
+.sd-nav-badge {
+    margin-left: auto;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.15rem 0.48rem;
+    border-radius: 999px;
+    background: #18181b;
+    color: #ffffff;
+}
+
+/* Collapsed Desktop Sidebar */
+body.sd-sidebar-collapsed .sd-sidebar {
+    width: var(--sd-adm-sidebar-collapsed);
+}
+
+body.sd-sidebar-collapsed .sd-sidebar-brand-text,
+body.sd-sidebar-collapsed .sd-sidebar-group-label,
+body.sd-sidebar-collapsed .sd-nav-label,
+body.sd-sidebar-collapsed .sd-nav-badge,
+body.sd-sidebar-collapsed .sd-sidebar-user-meta {
+    display: none !important;
+}
+
+body.sd-sidebar-collapsed .sd-nav-item-link {
+    justify-content: center;
+    padding: 0.65rem;
+}
+
+@media (max-width: 991.98px) {
+    .sd-sidebar {
+        display: none;
+    }
+}
+
+/* Main Content Area & Top Header */
+.sd-main-shell {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.sd-topbar-header {
+    height: 66px;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--sd-adm-border);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.sd-icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--sd-adm-border);
+    background: var(--sd-adm-surface);
+    color: var(--sd-adm-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.16s ease;
+}
+
+.sd-icon-btn:hover {
+    background: var(--sd-adm-subtle);
+    border-color: #d6d3d1;
+}
+
+.sd-avatar-pill {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--sd-adm-accent-soft);
+    color: var(--sd-adm-accent-dark);
+    font-weight: 700;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* SaaS Cards & Tables */
+.sd-card {
+    background-color: var(--sd-adm-surface);
+    border: 1px solid var(--sd-adm-border);
+    border-radius: 14px;
+    box-shadow: var(--sd-adm-shadow);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.sd-kpi-card {
+    background-color: var(--sd-adm-surface);
+    border: 1px solid var(--sd-adm-border);
+    border-radius: 14px;
+    padding: 1.25rem 1.35rem;
+    box-shadow: var(--sd-adm-shadow);
+    height: 100%;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.sd-kpi-card:hover {
+    box-shadow: var(--sd-adm-shadow-hover);
+    border-color: #d6d3d1;
+}
+
+.sd-kpi-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--sd-adm-subtle);
+    color: var(--sd-adm-accent-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sd-kpi-value {
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--sd-adm-ink);
+}
+
+.sd-table thead th {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sd-adm-muted);
+    background-color: #faf9f6;
+    border-bottom: 1px solid var(--sd-adm-border);
+    padding: 0.78rem 0.9rem;
+}
+
+.sd-table tbody td {
+    padding: 0.82rem 0.9rem;
+    border-bottom: 1px solid #f1f0ec;
+    vertical-align: middle;
+}
+
+.sd-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Soft Semantic Status Pills */
+.sd-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.62rem;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.sd-pill-success { background: #ecfdf5; color: #065f46; }
+.sd-pill-warning { background: #fffbeb; color: #92400e; }
+.sd-pill-danger  { background: #fef2f2; color: #991b1b; }
+.sd-pill-neutral { background: #f4f4f5; color: #3f3f46; }
+.sd-pill-accent  { background: var(--sd-adm-accent-soft); color: var(--sd-adm-accent-dark); }
+
+/* Inputs & Buttons */
+.sd-input,
+.form-select.sd-input {
+    border: 1px solid var(--sd-adm-border);
+    border-radius: 10px;
+    padding: 0.56rem 0.85rem;
+    font-size: 0.88rem;
+    background-color: #ffffff;
+    color: var(--sd-adm-ink);
+}
+
+.sd-input:focus {
+    border-color: var(--sd-adm-accent);
+    box-shadow: 0 0 0 3px rgba(181, 148, 91, 0.14);
+}
+
+.sd-btn-dark {
+    background-color: var(--sd-adm-ink);
+    color: #ffffff;
+    border: 1px solid var(--sd-adm-ink);
+    border-radius: 10px;
+    padding: 0.52rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.16s ease;
+}
+
+.sd-btn-dark:hover {
+    background-color: var(--sd-adm-accent-dark);
+    border-color: var(--sd-adm-accent-dark);
+    color: #ffffff;
+}
+
+.sd-btn-soft {
+    background-color: var(--sd-adm-surface);
+    color: var(--sd-adm-ink);
+    border: 1px solid var(--sd-adm-border);
+    border-radius: 10px;
+    padding: 0.52rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.sd-btn-soft:hover {
+    background-color: var(--sd-adm-subtle);
+}
+
+.sd-notif-menu {
+    width: 380px;
+    max-height: 440px;
+    overflow-y: auto;
+    border-radius: 14px;
+}
+
+.sd-icon-xs { width: 15px; height: 15px; stroke-width: 1.75; }
+.sd-icon-sm { width: 18px; height: 18px; stroke-width: 1.75; }
+.sd-icon-md { width: 20px; height: 20px; stroke-width: 1.65; }
+

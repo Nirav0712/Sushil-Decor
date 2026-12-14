@@ -1,0 +1,40 @@
+# Environment & Local Credentials
+.env
+.env.*
+!.env.example
+config/database.local.php
+config/app.local.php
+config/*.local.php
+
+# Runtime User Uploads (keep uploads/.htaccess)
+uploads/*
+!uploads/.htaccess
+
+# Logs & Temporary Runtime Files
+*.log
+logs/
+tmp/
+scratch/
+
+# Tests, Phase Audit Reports & Temporary QA Scripts/Artifacts
+/tests/
+PHASE_07_DEPLOYMENT_REPORT.md
+PHASE_08_LIVE_STAGING_ACCEPTANCE_REPORT.md
+*qa*.php
+*verify*.php
+*.artifact*
+
+# Local Backups & Database Dumps (keep database/schema.sql, seed.sql & migrations/)
+backups/
+*.sql.gz
+*.sql.bak
+*backup*.sql
+*dump*.sql
+*.zip
+*.tar.gz
+
+# OS / IDE Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
