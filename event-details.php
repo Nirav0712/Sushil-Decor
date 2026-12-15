@@ -67,7 +67,8 @@ require_once __DIR__ . '/includes/header.php';
                             <li class="breadcrumb-item active text-espresso"><?= e($category['name']) ?></li>
                         </ol>
                     </nav>
-                    <span class="sd-eyebrow d-block mb-2">Event Category Showcase</span>
+                    <?php $evTheme = get_celebration_theme((string) $category['slug'], (string) $category['name']); ?>
+                    <span class="sd-eyebrow d-block mb-2"><?= e($evTheme['label']) ?> &bull; Event Category Showcase</span>
                     <h1 class="sd-section-title mb-3"><?= e($category['name']) ?></h1>
                     <p class="lead text-muted-ink mb-4"><?= e($category['description']) ?></p>
                     <div class="d-flex flex-wrap align-items-center gap-3">

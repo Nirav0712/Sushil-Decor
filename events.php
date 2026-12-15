@@ -85,8 +85,9 @@ require_once __DIR__ . '/includes/header.php';
         <?php else: ?>
             <div class="row g-4">
                 <?php foreach ($designs as $idx => $design): ?>
+                    <?php $dTheme = get_celebration_theme((string) ($design['category_slug'] ?? ''), (string) ($design['category_name'] ?? '')); ?>
                     <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="<?= ($idx % 3) * 60 ?>">
-                        <article class="sd-card-editorial">
+                        <article class="sd-card-editorial sd-cat-card <?= e($dTheme['class']) ?>">
                             <a href="<?= e(base_url('design-details.php?slug=' . urlencode($design['slug']))) ?>" class="sd-card-media d-block">
                                 <img src="<?= e(asset_url($design['primary_image'] ?: 'assets/images/hero/hero-mandap.jpg')) ?>" alt="<?= e($design['title']) ?>" loading="lazy">
                                 <?php if (!empty($design['style_tag'])): ?>
@@ -95,7 +96,7 @@ require_once __DIR__ . '/includes/header.php';
                             </a>
                             <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
                                 <div>
-                                    <div class="small text-champagne-dark fw-semibold mb-1"><?= e($design['category_name']) ?></div>
+                                    <div class="small sd-cat-accent fw-semibold mb-1"><?= e($design['category_name']) ?></div>
                                     <h2 class="font-editorial fs-3 mb-2">
                                         <a href="<?= e(base_url('design-details.php?slug=' . urlencode($design['slug']))) ?>" class="text-decoration-none text-espresso">
                                             <?= e($design['title']) ?>

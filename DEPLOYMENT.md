@@ -57,7 +57,8 @@ Import SQL files in **exact sequential order** via **phpMyAdmin → Import** (or
 2. `database/migrations/002_notifications_services_no_payment.sql` — ensures non-payment enums, `admin_notifications`, `company_notifications`, and extended `services` columns.
 3. `database/migrations/003_performance_indexes.sql` — adds composite indexes on `leads`.
 4. `database/migrations/004_company_portal_phase4.sql` — adds extended `companies` profile fields and `company_service_area_requests`.
-5. **Optional (`seed.sql`):** `database/seed.sql` inserts initial cities, membership plans, event categories, designs, services, hero slides, gallery images, SEO metadata, website CMS settings, and the default disabled `whatsapp_settings` row.
+5. `database/migrations/005_redesign_owner_cms.sql` — seeds CMS-editable `owner_*` founder story fields and social link keys (`INSERT IGNORE`).
+6. **Optional (`seed.sql`):** `database/seed.sql` inserts initial cities, membership plans, event categories, designs, services, hero slides, gallery images, SEO metadata, website CMS settings, and the default disabled `whatsapp_settings` row.
    - **No Default Accounts Seeded:** `seed.sql` intentionally does **not** create any default `admin_users` or demo `companies` login records. Create your first Super Admin account manually using Section 9 below. Never import `seed.sql` over an existing populated production database without reviewing conflicts.
 
 ---

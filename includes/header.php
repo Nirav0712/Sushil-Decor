@@ -63,6 +63,63 @@ $jsonLdBlocks = $jsonLdBlocks ?? [];
     <link href="<?= e(asset_url('assets/css/style.css')) ?>" rel="stylesheet">
 </head>
 <body class="sd-body" data-base-url="<?= e(base_url()) ?>" data-selected-city="<?= e($selectedCity['slug'] ?? '') ?>">
+<?php if ($pageKey === 'home'): ?>
+<!-- Signature Floating Celebration Atmosphere (strictly behind content, pointer-events: none) -->
+<div class="sd-atmosphere-layer" id="sdAtmosphereLayer" aria-hidden="true">
+    <!-- 3 Translucent Balloons on Initial Load -->
+    <svg class="sd-balloon-float" style="left: 7%; --dur: 25s; --delay: 0s; --drift: 22px; --max-op: 0.56;" width="58" height="92" viewBox="0 0 64 104" fill="none">
+        <defs>
+            <radialGradient id="sdBalChampagne" cx="35%" cy="28%" r="68%">
+                <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.92"/>
+                <stop offset="55%" stop-color="#E7C98B" stop-opacity="0.46"/>
+                <stop offset="100%" stop-color="#B89152" stop-opacity="0.34"/>
+            </radialGradient>
+        </defs>
+        <ellipse cx="32" cy="34" rx="22" ry="28" fill="url(#sdBalChampagne)" stroke="#B89152" stroke-opacity="0.42" stroke-width="1"/>
+        <ellipse cx="24" cy="24" rx="5" ry="9" transform="rotate(-18 24 24)" fill="#FFFFFF" fill-opacity="0.58"/>
+        <polygon points="32,62 28,67 36,67" fill="#B89152" fill-opacity="0.45"/>
+        <path d="M32 67 Q36 80 29 90 T33 102" stroke="#B89152" stroke-opacity="0.38" stroke-width="1" fill="none"/>
+    </svg>
+
+    <svg class="sd-balloon-float" style="left: 84%; --dur: 28s; --delay: 2.5s; --drift: -18px; --max-op: 0.50;" width="50" height="84" viewBox="0 0 64 104" fill="none">
+        <defs>
+            <radialGradient id="sdBalBlush" cx="34%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+                <stop offset="60%" stop-color="#EBCFC8" stop-opacity="0.52"/>
+                <stop offset="100%" stop-color="#C98A7B" stop-opacity="0.34"/>
+            </radialGradient>
+        </defs>
+        <ellipse cx="32" cy="34" rx="21" ry="27" fill="url(#sdBalBlush)" stroke="#C98A7B" stroke-opacity="0.38" stroke-width="1"/>
+        <ellipse cx="24" cy="24" rx="4.5" ry="8" transform="rotate(-16 24 24)" fill="#FFFFFF" fill-opacity="0.55"/>
+        <polygon points="32,61 28,66 36,66" fill="#C98A7B" fill-opacity="0.42"/>
+        <path d="M32 66 Q28 80 35 90 T31 102" stroke="#B89152" stroke-opacity="0.35" stroke-width="1" fill="none"/>
+    </svg>
+
+    <svg class="sd-balloon-float sd-hide-mobile" style="left: 52%; --dur: 31s; --delay: 5.5s; --drift: 14px; --max-op: 0.44;" width="42" height="72" viewBox="0 0 64 104" fill="none">
+        <defs>
+            <radialGradient id="sdBalIvory" cx="35%" cy="28%" r="70%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+                <stop offset="65%" stop-color="#F8F0E5" stop-opacity="0.58"/>
+                <stop offset="100%" stop-color="#D8C2A2" stop-opacity="0.32"/>
+            </radialGradient>
+        </defs>
+        <ellipse cx="32" cy="34" rx="21" ry="27" fill="url(#sdBalIvory)" stroke="#B89152" stroke-opacity="0.32" stroke-width="1"/>
+        <ellipse cx="24" cy="24" rx="4" ry="7.5" transform="rotate(-18 24 24)" fill="#FFFFFF" fill-opacity="0.65"/>
+        <polygon points="32,61 29,65 35,65" fill="#B89152" fill-opacity="0.38"/>
+        <path d="M32 65 Q35 79 30 91 T32 102" stroke="#B89152" stroke-opacity="0.32" stroke-width="1" fill="none"/>
+    </svg>
+
+    <!-- Scroll-Reverse Signature Balloon (follows upward scroll gently via JS rAF) -->
+    <div class="sd-reverse-balloon" id="sdReverseBalloon">
+        <svg width="48" height="82" viewBox="0 0 64 104" fill="none">
+            <ellipse cx="32" cy="34" rx="21" ry="27" fill="url(#sdBalChampagne)" stroke="#B89152" stroke-opacity="0.48" stroke-width="1"/>
+            <ellipse cx="24" cy="24" rx="4.5" ry="8" transform="rotate(-18 24 24)" fill="#FFFFFF" fill-opacity="0.62"/>
+            <polygon points="32,61 28,66 36,66" fill="#B89152" fill-opacity="0.50"/>
+            <path d="M32 66 Q36 80 29 90 T33 102" stroke="#B89152" stroke-opacity="0.42" stroke-width="1" fill="none"/>
+        </svg>
+    </div>
+</div>
+<?php endif; ?>
 <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 px-3 py-2 bg-dark text-white rounded z-3" href="#mainContent">Skip to main content</a>
 
 <!-- Subtle Top Concierge Strip -->
@@ -71,7 +128,7 @@ $jsonLdBlocks = $jsonLdBlocks ?? [];
         <div class="d-flex align-items-center gap-3 small text-muted-ink">
             <span class="d-inline-flex align-items-center gap-1">
                 <i data-lucide="sparkles" class="sd-icon-xs text-champagne"></i>
-                Curated Bespoke Event Scenography Across India
+                The Art of Celebrations &mdash; Where Every Celebration Becomes a Beautiful Memory
             </span>
             <span class="opacity-25">|</span>
             <a href="tel:<?= e(preg_replace('/\s+/', '', get_setting('contact_phone', '+919820045120'))) ?>" class="sd-topbar-link">
@@ -94,7 +151,7 @@ $jsonLdBlocks = $jsonLdBlocks ?? [];
                 <span class="sd-brand-monogram">SD</span>
                 <span>
                     <span class="sd-brand-name d-block"><?= e($siteName) ?></span>
-                    <span class="sd-brand-sub d-none d-sm-block">Atelier of Celebrations</span>
+                    <span class="sd-brand-sub d-none d-sm-block">The Art of Celebrations</span>
                 </span>
             </a>
 

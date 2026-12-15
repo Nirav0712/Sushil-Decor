@@ -12,6 +12,7 @@ $eventCategories = get_event_categories(false);
 $featuredDesigns = get_decoration_designs(null, true, 6);
 $services = get_services($selectedCity ? (int) $selectedCity['id'] : null, true);
 $galleryImages = get_gallery_images(null, true, 6);
+$ownerStory = get_owner_story_config();
 $waDigits = preg_replace('/\D/', '', get_setting('contact_whatsapp', '+919820045120'));
 
 $faqs = [
@@ -78,7 +79,9 @@ require_once __DIR__ . '/includes/header.php';
                                 <?php if (!empty($slide['eyebrow_text'])): ?>
                                     <span class="sd-eyebrow d-inline-block mb-3 gsap-hero-stagger"><?= e($slide['eyebrow_text']) ?></span>
                                 <?php endif; ?>
-                                <h1 class="sd-hero-title mb-4 gsap-hero-stagger"><?= e($slide['title']) ?></h1>
+                                <h1 class="sd-hero-title mb-4 gsap-hero-stagger">
+                                    <?= $sIdx === 0 ? e(get_setting('hero_headline_override', $slide['title'] ?: 'Every Celebration Deserves Its Own Beautiful Story.')) : e($slide['title']) ?>
+                                </h1>
                                 <?php if (!empty($slide['subtitle'])): ?>
                                     <p class="sd-hero-subtitle mb-4 pb-1 gsap-hero-stagger"><?= e($slide['subtitle']) ?></p>
                                 <?php endif; ?>
@@ -103,12 +106,12 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="swiper-slide sd-hero-slide">
                     <div class="container-xl">
                         <div class="sd-hero-card">
-                            <span class="sd-eyebrow d-inline-block mb-3">Atelier of Celebrations</span>
-                            <h1 class="sd-hero-title mb-4">Make Every Celebration Beautiful.</h1>
-                            <p class="sd-hero-subtitle mb-4">Curated wedding mandaps, haldi courtyards, milestone birthdays, and bespoke event styling across India.</p>
+                            <span class="sd-eyebrow d-inline-block mb-3">The Art of Celebrations</span>
+                            <h1 class="sd-hero-title mb-4">Every Celebration Deserves Its Own Beautiful Story.</h1>
+                            <p class="sd-hero-subtitle mb-4">From timeless Indian traditions to joyful modern celebrations, we create thoughtfully designed decoration experiences that turn your special moments into unforgettable memories.</p>
                             <div class="d-flex flex-wrap gap-3">
-                                <a href="<?= e(base_url('events.php')) ?>" class="btn sd-btn-primary px-4 py-3">Explore Designs</a>
-                                <a href="<?= e(base_url('contact.php#contact-form')) ?>" class="btn sd-btn-outline px-4 py-3">Contact Us</a>
+                                <a href="<?= e(base_url('events.php')) ?>" class="btn sd-btn-primary px-4 py-3">Explore Our Creations</a>
+                                <a href="<?= e(base_url('booking.php')) ?>" class="btn sd-btn-outline px-4 py-3">Plan Your Celebration</a>
                             </div>
                         </div>
                     </div>
@@ -145,10 +148,11 @@ require_once __DIR__ . '/includes/header.php';
         </div>
 
         <div class="row g-4">
-            <?php foreach (array_slice($eventCategories, 0, 6) as $idx => $cat): ?>
+            <?php foreach (array_slice($eventCategories, 0, 9) as $idx => $cat): ?>
+                <?php $catTheme = get_celebration_theme((string) $cat['slug'], (string) $cat['name']); ?>
                 <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="<?= ($idx % 3) * 70 ?>">
                     <a href="<?= e(base_url('event-details.php?slug=' . urlencode($cat['slug']))) ?>" class="text-decoration-none text-reset">
-                        <article class="sd-card-editorial">
+                        <article class="sd-card-editorial sd-cat-card <?= e($catTheme['class']) ?>">
                             <div class="sd-card-media">
                                 <img src="<?= e(asset_url($cat['cover_image'] ?: 'assets/images/events/cat-wedding.jpg')) ?>" alt="<?= e($cat['name']) ?>" loading="lazy">
                                 <span class="sd-tag-pill"><?= (int) $cat['designs_count'] ?> Designs</span>
@@ -156,9 +160,9 @@ require_once __DIR__ . '/includes/header.php';
                             <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
                                 <div>
                                     <div class="d-flex align-items-center justify-content-between mb-2">
-                                        <span class="small text-champagne fw-semibold d-inline-flex align-items-center gap-1">
+                                        <span class="small sd-cat-accent fw-semibold d-inline-flex align-items-center gap-1">
                                             <i data-lucide="<?= e($cat['icon_name'] ?: 'sparkles') ?>" class="sd-icon-xs"></i>
-                                            Signature Suite
+                                            <?= e($catTheme['label']) ?>
                                         </span>
                                         <?php if ($cat['starting_price'] !== null): ?>
                                             <span class="sd-price-badge">From <?= e(format_inr((float) $cat['starting_price'])) ?></span>
@@ -169,13 +173,63 @@ require_once __DIR__ . '/includes/header.php';
                                 </div>
                                 <div class="pt-3 mt-3 border-top sd-border-subtle d-flex justify-content-between align-items-center small fw-semibold text-espresso">
                                     <span>Explore Collection</span>
-                                    <i data-lucide="arrow-up-right" class="sd-icon-xs text-champagne"></i>
+                                    <i data-lucide="arrow-up-right" class="sd-icon-xs sd-cat-accent"></i>
                                 </div>
                             </div>
                         </article>
                     </a>
                 </div>
             <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
+<!-- 3. OWNER INTRODUCTION SECTION (CMS-Editable via Admin -> Website Management) -->
+<section class="py-6 py-lg-7 sd-owner-section" id="founder-story">
+    <div class="container-xl">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5 sd-reveal">
+                <div class="sd-owner-frame">
+                    <svg class="sd-corner-ornament sd-corner-tl" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M2 22V2H22M6 16C6 9 9 6 16 6" stroke="currentColor" stroke-width="1.3"/></svg>
+                    <svg class="sd-corner-ornament sd-corner-br" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M2 22V2H22M6 16C6 9 9 6 16 6" stroke="currentColor" stroke-width="1.3"/></svg>
+                    <div class="sd-owner-frame-inner">
+                        <?php if ($ownerStory['owner_photo'] !== ''): ?>
+                            <img src="<?= e(asset_url($ownerStory['owner_photo'])) ?>" alt="<?= e($ownerStory['owner_name']) ?>" loading="lazy">
+                        <?php else: ?>
+                            <div class="sd-owner-placeholder">
+                                <div class="sd-owner-monogram-lg">SD</div>
+                                <div class="font-editorial fs-3 text-espresso mb-1"><?= e($ownerStory['owner_name']) ?></div>
+                                <div class="small text-muted-ink mb-3"><?= e($ownerStory['owner_role']) ?></div>
+                                <div class="small text-champagne-dark">Founder portrait editable in Admin Website CMS</div>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7 sd-reveal">
+                <span class="sd-eyebrow d-block mb-2">Founder&rsquo;s Note</span>
+                <h2 class="sd-section-title mb-2"><?= e($ownerStory['section_title']) ?></h2>
+                <p class="font-editorial fs-3 text-champagne-dark mb-3"><?= e($ownerStory['section_subtitle']) ?></p>
+                <div class="sd-ornament-divider ms-0" style="max-width: 180px;"><span class="sd-ornament-diamond"></span></div>
+                <div class="text-muted-ink mb-4" style="font-size: 1.01rem; line-height: 1.75;">
+                    <?php
+                    $paragraphs = preg_split("/\r\n\r\n|\n\n/", trim($ownerStory['owner_story'])) ?: [];
+                    foreach ($paragraphs as $para):
+                        if (trim($para) === '') continue;
+                    ?>
+                        <p class="mb-3"><?= nl2br(e(trim($para))) ?></p>
+                    <?php endforeach; ?>
+                </div>
+                <div class="pt-3 border-top sd-border-subtle d-flex flex-column flex-sm-row justify-content-between align-items-sm-end gap-3">
+                    <div>
+                        <p class="sd-owner-signature mb-1">&ldquo;<?= e($ownerStory['owner_closing']) ?>&rdquo;</p>
+                        <div class="small fw-semibold text-espresso">
+                            &mdash; <?= e($ownerStory['owner_name']) ?><?= $ownerStory['owner_role'] !== '' ? ', ' . e($ownerStory['owner_role']) : '' ?>
+                        </div>
+                    </div>
+                    <a href="<?= e(base_url('contact.php#contact-form')) ?>" class="btn sd-btn-outline btn-sm flex-shrink-0">Share Your Vision</a>
+                </div>
+            </div>
         </div>
     </div>
 </section>

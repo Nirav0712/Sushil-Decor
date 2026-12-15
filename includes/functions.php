@@ -354,3 +354,58 @@ function generate_unique_code(string $prefix): string
     return strtoupper($prefix) . '-' . date('ymd') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5));
 }
 
+/**
+ * Return CMS-editable Owner Introduction section configuration with safe non-fabricated defaults.
+ *
+ * @return array{section_title: string, section_subtitle: string, owner_name: string, owner_role: string, owner_photo: string, owner_story: string, owner_closing: string}
+ */
+function get_owner_story_config(): array
+{
+    $defaultStory = "Behind every beautiful celebration is a vision, a passion, and a commitment to making every detail special.\n\n"
+        . "At Sushil Decor, we believe that decoration is more than arranging flowers, colours, and beautiful elements. It is about understanding emotions, celebrating relationships, and creating an atmosphere that people remember long after the occasion is over.\n\n"
+        . "Our approach is simple: listen carefully, understand your vision, and transform it into a thoughtfully designed celebration.\n\n"
+        . "Whether it is an intimate family gathering, a joyful birthday, a traditional Haldi ceremony, or a grand wedding celebration, every event deserves personal attention and creative care.";
+
+    return [
+        'section_title'    => get_setting('owner_section_title', 'A Little About the Heart Behind Every Celebration'),
+        'section_subtitle' => get_setting('owner_section_subtitle', 'Every Beautiful Celebration Begins With a Personal Touch.'),
+        'owner_name'       => get_setting('owner_name', 'Founder & Creative Director'),
+        'owner_role'       => get_setting('owner_role', 'Sushil Decor Studio'),
+        'owner_photo'      => get_setting('owner_photo', ''),
+        'owner_story'      => get_setting('owner_story', $defaultStory),
+        'owner_closing'    => get_setting('owner_closing', 'Because your special moments deserve something truly special.'),
+    ];
+}
+
+/**
+ * Map a celebration category slug/name to its contextual Indian visual styling theme.
+ *
+ * @return array{class: string, label: string}
+ */
+function get_celebration_theme(string $slug, string $name = ''): array
+{
+    $haystack = strtolower($slug . ' ' . $name);
+    if (str_contains($haystack, 'haldi') || str_contains($haystack, 'mehendi') || str_contains($haystack, 'kumkum')) {
+        return ['class' => 'sd-cat-theme-haldi', 'label' => 'Turmeric & Marigold'];
+    }
+    if (str_contains($haystack, 'wedding') || str_contains($haystack, 'mandap') || str_contains($haystack, 'reception')) {
+        return ['class' => 'sd-cat-theme-wedding', 'label' => 'Royal Floral Heritage'];
+    }
+    if (str_contains($haystack, 'engagement') || str_contains($haystack, 'ring')) {
+        return ['class' => 'sd-cat-theme-engagement', 'label' => 'Romantic Contemporary'];
+    }
+    if (str_contains($haystack, 'baby') || str_contains($haystack, 'godh')) {
+        return ['class' => 'sd-cat-theme-baby', 'label' => 'Blush & Sage Botanicals'];
+    }
+    if (str_contains($haystack, 'kid')) {
+        return ['class' => 'sd-cat-theme-kids', 'label' => 'Pastel Storybook'];
+    }
+    if (str_contains($haystack, 'birthday') || str_contains($haystack, 'anniversary')) {
+        return ['class' => 'sd-cat-theme-birthday', 'label' => 'Bespoke Milestone'];
+    }
+    if (str_contains($haystack, 'corporate') || str_contains($haystack, 'gala')) {
+        return ['class' => 'sd-cat-theme-corporate', 'label' => 'Architectural Modern'];
+    }
+    return ['class' => 'sd-cat-theme-festive', 'label' => 'Sacred & Festive'];
+}
+

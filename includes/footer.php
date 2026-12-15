@@ -3,34 +3,43 @@ declare(strict_types=1);
 
 $allCities = $allCities ?? get_active_cities();
 $selectedCity = $selectedCity ?? get_selected_city();
-$footerCategories = get_event_categories(true);
+$footerCategories = get_event_categories(false);
+$footerServices = get_services(null, false);
 $siteName = get_setting('site_name', 'Sushil Decor');
 $waDigits = preg_replace('/\D/', '', get_setting('contact_whatsapp', '+919820045120'));
+$igUrl = trim(get_setting('social_instagram', ''));
+$fbUrl = trim(get_setting('social_facebook', ''));
 ?>
 </main>
 
-<!-- Section 12: Editorial Luxury Footer -->
+<!-- Section 12: Deep Wine & Antique Gold Indian Luxury Footer -->
 <footer class="sd-footer pt-6 pb-4">
     <div class="container-xl">
-        <div class="row g-5 pb-5 border-bottom sd-border-subtle">
+        <div class="row g-4 g-lg-5 pb-5 border-bottom sd-border-subtle">
             <div class="col-lg-4">
                 <div class="d-flex align-items-center gap-2 mb-3">
                     <span class="sd-brand-monogram">SD</span>
                     <div>
                         <span class="sd-brand-name d-block"><?= e($siteName) ?></span>
-                        <span class="sd-brand-sub d-block">Atelier of Celebrations</span>
+                        <span class="sd-brand-sub d-block">The Art of Celebrations</span>
                     </div>
                 </div>
-                <p class="text-muted-ink mb-4 pe-lg-4">
-                    <?= e(get_setting('footer_about', 'India\'s curated decoration design and lead-orchestration marketplace—bridging discerning hosts with verified regional floral and spatial artisans.')) ?>
+                <p class="text-muted-ink mb-4 pe-lg-4 small" style="line-height: 1.7;">
+                    <?= e(get_setting('footer_about', 'The Art of Celebrations — Where Every Celebration Becomes a Beautiful Memory. Curated Indian wedding, haldi, birthday, and milestone decoration experiences.')) ?>
                 </p>
                 <div class="d-flex flex-wrap gap-2">
-                    <a href="<?= e(base_url('contact.php#contact-form')) ?>" class="btn sd-btn-outline btn-sm">Contact Us</a>
+                    <a href="<?= e(base_url('contact.php#contact-form')) ?>" class="btn sd-footer-btn-outline btn-sm">Plan Celebration</a>
                     <?php if ($waDigits !== ''): ?>
-                        <a href="https://wa.me/<?= e($waDigits) ?>" target="_blank" rel="noopener noreferrer" class="btn sd-btn-ghost btn-sm d-inline-flex align-items-center gap-1">
+                        <a href="https://wa.me/<?= e($waDigits) ?>" target="_blank" rel="noopener noreferrer" class="btn sd-footer-btn-outline btn-sm d-inline-flex align-items-center gap-1">
                             <i data-lucide="message-circle" class="sd-icon-xs"></i>
-                            <span>WhatsApp Concierge</span>
+                            <span>WhatsApp</span>
                         </a>
+                    <?php endif; ?>
+                    <?php if ($igUrl !== ''): ?>
+                        <a href="<?= e($igUrl) ?>" target="_blank" rel="noopener noreferrer" class="btn sd-footer-btn-outline btn-sm" aria-label="Instagram">Instagram</a>
+                    <?php endif; ?>
+                    <?php if ($fbUrl !== ''): ?>
+                        <a href="<?= e($fbUrl) ?>" target="_blank" rel="noopener noreferrer" class="btn sd-footer-btn-outline btn-sm" aria-label="Facebook">Facebook</a>
                     <?php endif; ?>
                 </div>
             </div>
@@ -42,48 +51,55 @@ $waDigits = preg_replace('/\D/', '', get_setting('contact_whatsapp', '+919820045
                     <li><a href="<?= e(base_url('events.php')) ?>">Decoration Designs</a></li>
                     <li><a href="<?= e(base_url('services.php')) ?>">City Services</a></li>
                     <li><a href="<?= e(base_url('gallery.php')) ?>">Inspiration Gallery</a></li>
-                    <li><a href="<?= e(base_url('about.php')) ?>">Our Atelier</a></li>
+                    <li><a href="<?= e(base_url('about.php')) ?>">About Our Atelier</a></li>
                 </ul>
             </div>
 
-            <div class="col-6 col-md-3 col-lg-3">
-                <h6 class="sd-footer-heading">Celebration Categories</h6>
+            <div class="col-6 col-md-4 col-lg-3">
+                <h6 class="sd-footer-heading">Celebrations &amp; Services</h6>
                 <ul class="list-unstyled sd-footer-links">
-                    <?php foreach (array_slice($footerCategories, 0, 5) as $cat): ?>
+                    <?php foreach (array_slice($footerCategories, 0, 4) as $cat): ?>
                         <li>
                             <a href="<?= e(base_url('event-details.php?slug=' . urlencode($cat['slug']))) ?>">
                                 <?= e($cat['name']) ?>
                             </a>
                         </li>
                     <?php endforeach; ?>
+                    <?php foreach (array_slice($footerServices, 0, 2) as $fs): ?>
+                        <li>
+                            <a href="<?= e(base_url('services.php')) ?>">
+                                <?= e($fs['name']) ?>
+                            </a>
+                        </li>
+                    <?php endforeach; ?>
                 </ul>
             </div>
 
-            <div class="col-md-6 col-lg-3">
+            <div class="col-md-5 col-lg-3">
                 <h6 class="sd-footer-heading">Design Concierge</h6>
                 <ul class="list-unstyled sd-footer-contact mb-3">
                     <li>
-                        <i data-lucide="phone" class="sd-icon-xs text-champagne"></i>
+                        <i data-lucide="phone" class="sd-icon-xs" style="color: #E7C98B;"></i>
                         <span><?= e(get_setting('contact_phone', '+91 98200 45120')) ?></span>
                     </li>
                     <li>
-                        <i data-lucide="mail" class="sd-icon-xs text-champagne"></i>
+                        <i data-lucide="mail" class="sd-icon-xs" style="color: #E7C98B;"></i>
                         <span><?= e(get_setting('contact_email', 'concierge@sushildecor.com')) ?></span>
                     </li>
                     <li>
-                        <i data-lucide="map-pin" class="sd-icon-xs text-champagne"></i>
+                        <i data-lucide="map-pin" class="sd-icon-xs" style="color: #E7C98B;"></i>
                         <span><?= e(get_setting('office_address', 'Atelier 14, Kala Ghoda Art Precinct, Mumbai')) ?></span>
                     </li>
                 </ul>
-                <div class="small text-muted-ink">
-                    <a href="<?= e(base_url('company/login.php')) ?>" class="text-decoration-none text-muted-ink me-3">Partner Dashboard</a>
-                    <a href="<?= e(base_url('admin/login.php')) ?>" class="text-decoration-none text-muted-ink">Admin Console</a>
+                <div class="small">
+                    <a href="<?= e(base_url('company/login.php')) ?>" class="sd-footer-legal me-3">Partner Dashboard</a>
+                    <a href="<?= e(base_url('admin/login.php')) ?>" class="sd-footer-legal">Admin Console</a>
                 </div>
             </div>
         </div>
 
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-4 gap-2 small text-muted-ink">
-            <p class="mb-0">&copy; <?= date('Y') ?> <?= e($siteName) ?>. All rights reserved.</p>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-4 gap-2 small">
+            <p class="mb-0 text-muted-ink">&copy; <?= date('Y') ?> <?= e($siteName) ?>. The Art of Celebrations.</p>
             <div class="d-flex flex-wrap gap-4">
                 <a href="<?= e(base_url('contact.php#contact-form')) ?>" class="sd-footer-legal">Contact Inquiry</a>
                 <a href="<?= e(base_url('booking.php')) ?>" class="sd-footer-legal">Booking Request</a>

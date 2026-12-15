@@ -118,7 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             <?php endif; ?>
 
-            <form method="post" action="register.php" novalidate>
+            <form method="post" action="register.php" class="sd-validate-form" novalidate>
                 <?= csrf_field() ?>
                 <div class="row g-3">
                     <div class="col-md-6">
@@ -187,5 +187,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
         </div>
     </div>
+    <script src="<?= e(asset_url('assets/js/app.js')) ?>"></script>
 </body>
 </html>

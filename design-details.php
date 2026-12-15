@@ -207,10 +207,16 @@ require_once __DIR__ . '/includes/header.php';
                             </div>
 
                             <?php if ($successRef !== null): ?>
-                                <div class="alert alert-success border-0 rounded-4 p-4 mb-0">
-                                    <h3 class="font-editorial fs-2 mb-2">Design Inquiry Logged Successfully</h3>
-                                    <p class="mb-2">Your inquiry reference number for <strong><?= e($design['title']) ?></strong> is <strong><?= e($successRef) ?></strong>.</p>
-                                    <p class="small mb-3">Super Admin has received your request and will connect vetted execution teams in your city.</p>
+                                <div class="sd-celebration-card p-4 p-md-5 text-center" data-sd-celebrate="1" role="status" aria-live="polite">
+                                    <div class="sd-check-circle mx-auto mb-3">
+                                        <svg class="sd-check-svg" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                            <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </div>
+                                    <span class="sd-eyebrow d-block mb-1">Design Inquiry Logged Successfully</span>
+                                    <h3 class="font-editorial fs-2 mb-2 text-espresso">Your celebration journey starts here!</h3>
+                                    <p class="small text-muted-ink mb-2">Thank you for choosing Sushil Decor. We&rsquo;ve received your request for <strong><?= e($design['title']) ?></strong> and will connect with you soon.</p>
+                                    <p class="mb-3">Reference Number: <strong><?= e($successRef) ?></strong></p>
                                     <a href="<?= e(base_url('events.php')) ?>" class="btn sd-btn-primary btn-sm">Browse More Designs</a>
                                 </div>
                             <?php else: ?>

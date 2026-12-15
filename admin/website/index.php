@@ -5,6 +5,7 @@ require_once dirname(__DIR__) . '/_layout.php';
 $admin = admin_render_header('Website Management', 'website');
 $pdo = db();
 $flash = null;
+$error = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_valid_csrf();
@@ -15,13 +16,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         foreach ($_POST['settings'] ?? [] as $key => $val) {
             $upd->execute([trim((string) $val), (string) $key]);
         }
-        $flash = 'Website content settings saved and live on public site.';
+
+        // Handle secure image uploads for value_type = 'image' keys (e.g. owner_photo)
+        if (!empty($_FILES['settings_files']['name']) && is_array($_FILES['settings_files']['name'])) {
+            foreach ($_FILES['settings_files']['name'] as $imgKey => $origName) {
+                if (trim((string) $origName) === '') {
+                    continue;
+                }
+                $singleFile = [
+                    'name'     => $_FILES['settings_files']['name'][$imgKey] ?? '',
+                    'type'     => $_FILES['settings_files']['type'][$imgKey] ?? '',
+                    'tmp_name' => $_FILES['settings_files']['tmp_name'][$imgKey] ?? '',
+                    'error'    => $_FILES['settings_files']['error'][$imgKey] ?? UPLOAD_ERR_NO_FILE,
+                    'size'     => $_FILES['settings_files']['size'][$imgKey] ?? 0,
+                ];
+                $upRes = handle_secure_image_upload($singleFile, 'website');
+                if ($upRes['ok'] && !empty($upRes['path'])) {
+                    $upd->execute([$upRes['path'], (string) $imgKey]);
+                } else {
+                    $error = $upRes['error'] ?? 'Could not upload image for ' . (string) $imgKey . '.';
+                }
+            }
+        }
+
+        if ($error === null) {
+            $flash = 'Website content settings saved and live on public site.';
+        }
     } elseif ($action === 'add_setting') {
         $key = strtolower(trim((string) preg_replace('/[^a-z0-9_]+/i', '_', (string) ($_POST['setting_key'] ?? '')), '_'));
         $group = trim((string) ($_POST['setting_group'] ?? 'general')) ?: 'general';
         $label = trim((string) ($_POST['setting_label'] ?? ''));
         $val = trim((string) ($_POST['setting_value'] ?? ''));
-        $type = in_array($_POST['value_type'] ?? 'text', ['text', 'textarea'], true) ? (string) $_POST['value_type'] : 'text';
+        $type = in_array($_POST['value_type'] ?? 'text', ['text', 'textarea', 'image'], true) ? (string) $_POST['value_type'] : 'text';
         if ($key !== '' && $label !== '') {
             $pdo->prepare('
                 INSERT INTO website_settings (setting_key, setting_group, setting_label, setting_value, value_type, status)
@@ -40,10 +66,11 @@ foreach ($rows as $r) {
 }
 ?>
 <?php if ($flash): ?><div class="alert alert-success small border-0 shadow-sm"><?= e($flash) ?></div><?php endif; ?>
+<?php if ($error): ?><div class="alert alert-danger small border-0 shadow-sm"><?= e($error) ?></div><?php endif; ?>
 
 <div class="row g-4">
     <div class="col-lg-8">
-        <form method="post" class="d-grid gap-4">
+        <form method="post" enctype="multipart/form-data" class="d-grid gap-4">
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="save_all">
             <?php foreach ($grouped as $groupName => $items): ?>
@@ -53,8 +80,18 @@ foreach ($rows as $r) {
                         <?php foreach ($items as $ws): ?>
                             <div class="col-12">
                                 <label class="form-label small fw-semibold"><?= e($ws['setting_label']) ?> <span class="text-muted fw-normal">(<?= e($ws['setting_key']) ?>)</span></label>
-                                <?php if ($ws['value_type'] === 'textarea' || $ws['value_type'] === 'html'): ?>
-                                    <textarea name="settings[<?= e($ws['setting_key']) ?>]" rows="2" class="form-control sd-input"><?= e($ws['setting_value']) ?></textarea>
+                                <?php if ($ws['value_type'] === 'image'): ?>
+                                    <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+                                        <?php if (!empty($ws['setting_value'])): ?>
+                                            <img src="<?= e(asset_url((string) $ws['setting_value'])) ?>" alt="<?= e($ws['setting_label']) ?>" class="rounded border" style="height: 68px; width: 68px; object-fit: cover;">
+                                        <?php endif; ?>
+                                        <div class="flex-grow-1">
+                                            <input type="file" name="settings_files[<?= e($ws['setting_key']) ?>]" accept="image/jpeg,image/png,image/webp" class="form-control sd-input mb-1">
+                                            <input type="text" name="settings[<?= e($ws['setting_key']) ?>]" value="<?= e($ws['setting_value'] ?? '') ?>" class="form-control sd-input form-control-sm" placeholder="Relative image path (or clear to reset placeholder)">
+                                        </div>
+                                    </div>
+                                <?php elseif ($ws['value_type'] === 'textarea' || $ws['value_type'] === 'html'): ?>
+                                    <textarea name="settings[<?= e($ws['setting_key']) ?>]" rows="3" class="form-control sd-input"><?= e($ws['setting_value']) ?></textarea>
                                 <?php else: ?>
                                     <input type="text" name="settings[<?= e($ws['setting_key']) ?>]" value="<?= e($ws['setting_value']) ?>" class="form-control sd-input">
                                 <?php endif; ?>
@@ -83,6 +120,7 @@ foreach ($rows as $r) {
                     <select name="value_type" class="form-select sd-input">
                         <option value="text">Single Line Text</option>
                         <option value="textarea">Multi-line Textarea</option>
+                        <option value="image">Image Upload</option>
                     </select>
                 </div>
                 <div><label class="form-label small fw-semibold">Value</label><input type="text" name="setting_value" class="form-control sd-input"></div>

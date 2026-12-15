@@ -1,25 +1,33 @@
 /* ============================================================================
-   Sushil Decor - Bright Architectural Luxury Design System
-   Palette: Alabaster (#FAF8F5), Pure Ivory (#FFFFFF), Travertine (#F2EDE6),
-            Espresso Ink (#1C1917), Champagne Brass (#B5945B)
+   Sushil Decor - Indian Celebration & Traditional Elegance Design System
+   Palette: Warm Ivory (#FFF9F1), Soft Cream (#F8F0E5), Antique Gold (#B89152),
+            Marigold (#E9A52B), Terracotta (#A9573F), Deep Wine (#542D3A),
+            Soft Blush (#EBCFC8), Muted Sage (#A8AD91), Dark Text (#29231F)
    ============================================================================ */
 
 :root {
-    --sd-bg-canvas: #faf8f5;
-    --sd-bg-surface: #ffffff;
-    --sd-bg-sand: #f2ede6;
-    --sd-bg-sand-deep: #e8e0d4;
-    --sd-ink-primary: #1c1917;
-    --sd-ink-secondary: #57534e;
-    --sd-ink-muted: #78716c;
-    --sd-champagne: #b5945b;
-    --sd-champagne-dark: #8c6f3d;
-    --sd-champagne-soft: #f6efe2;
-    --sd-rose: #c98a7b;
-    --sd-border: rgba(28, 25, 23, 0.09);
-    --sd-border-strong: rgba(28, 25, 23, 0.16);
-    --sd-shadow-soft: 0 12px 34px rgba(28, 25, 23, 0.06);
-    --sd-shadow-card: 0 18px 46px rgba(28, 25, 23, 0.08);
+    --sd-bg-canvas: #FFF9F1;
+    --sd-bg-surface: #FFFFFF;
+    --sd-bg-sand: #F8F0E5;
+    --sd-bg-sand-deep: #EFE3D2;
+    --sd-ink-primary: #29231F;
+    --sd-ink-secondary: #5B5048;
+    --sd-ink-muted: #7C7067;
+    --sd-champagne: #B89152;
+    --sd-champagne-dark: #8A672F;
+    --sd-champagne-soft: #FBF3E6;
+    --sd-marigold: #E9A52B;
+    --sd-terracotta: #A9573F;
+    --sd-wine: #542D3A;
+    --sd-wine-deep: #3B1D27;
+    --sd-blush: #EBCFC8;
+    --sd-sage: #A8AD91;
+    --sd-rose: #C98A7B;
+    --sd-border: rgba(41, 35, 31, 0.10);
+    --sd-border-gold: rgba(184, 145, 82, 0.34);
+    --sd-border-strong: rgba(41, 35, 31, 0.18);
+    --sd-shadow-soft: 0 12px 34px rgba(41, 35, 31, 0.06);
+    --sd-shadow-card: 0 18px 46px rgba(41, 35, 31, 0.08);
     --sd-radius-sm: 10px;
     --sd-radius-md: 16px;
     --sd-radius-lg: 24px;
@@ -29,6 +37,7 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: clip;
 }
 
 body.sd-body {
@@ -36,8 +45,23 @@ body.sd-body {
     background-color: var(--sd-bg-canvas);
     color: var(--sd-ink-primary);
     line-height: 1.65;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
+    position: relative;
+}
+
+#mainContent {
+    position: relative;
+    z-index: 1;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--sd-champagne-dark);
+    outline-offset: 2px;
 }
 
 .font-editorial {
@@ -128,24 +152,36 @@ body.sd-body {
 }
 
 .sd-header {
-    background: rgba(250, 248, 245, 0.9);
+    background: rgba(255, 249, 241, 0.90);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--sd-border);
+    border-bottom: 1px solid var(--sd-border-gold);
     transition: box-shadow 0.3s ease, background-color 0.3s ease;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.sd-header::before {
+    content: '';
+    display: block;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, var(--sd-champagne) 22%, var(--sd-marigold) 50%, var(--sd-champagne) 78%, transparent 100%);
+    opacity: 0.72;
 }
 
 .sd-header.is-scrolled {
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+    background: rgba(255, 249, 241, 0.97);
+    box-shadow: 0 12px 32px rgba(41, 35, 31, 0.07);
 }
 
 .sd-brand-monogram {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--sd-champagne), var(--sd-champagne-dark));
-    color: #fff;
+    background: linear-gradient(135deg, var(--sd-wine), var(--sd-champagne-dark));
+    border: 1.5px solid var(--sd-champagne);
+    color: #FFF9F1;
     font-family: var(--sd-font-editorial);
     font-size: 1.15rem;
     font-weight: 700;
@@ -153,6 +189,7 @@ body.sd-body {
     align-items: center;
     justify-content: center;
     letter-spacing: 0.05em;
+    box-shadow: 0 4px 12px rgba(84, 45, 58, 0.16);
 }
 
 .sd-brand-name {
@@ -184,14 +221,22 @@ body.sd-body {
     color: var(--sd-ink-primary) !important;
 }
 
-.sd-nav-link.active::after {
+.sd-nav-link::after {
     content: '';
     position: absolute;
     left: 0.65rem;
     right: 0.65rem;
-    bottom: 0.15rem;
+    bottom: 0.12rem;
     height: 1.5px;
-    background-color: var(--sd-champagne);
+    background: linear-gradient(90deg, var(--sd-champagne), var(--sd-marigold));
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sd-nav-link:hover::after,
+.sd-nav-link.active::after {
+    transform: scaleX(1);
 }
 
 /* Home Dropdown Menu */
@@ -361,9 +406,9 @@ body.sd-body {
     inset: 0;
     background: linear-gradient(
         90deg,
-        rgba(250, 248, 245, 0.94) 0%,
-        rgba(250, 248, 245, 0.82) 44%,
-        rgba(250, 248, 245, 0.20) 100%
+        rgba(255, 249, 241, 0.96) 0%,
+        rgba(255, 249, 241, 0.85) 45%,
+        rgba(255, 249, 241, 0.22) 100%
     );
 }
 
@@ -371,9 +416,9 @@ body.sd-body {
     .sd-hero-scrim {
         background: linear-gradient(
             180deg,
-            rgba(250, 248, 245, 0.15) 0%,
-            rgba(250, 248, 245, 0.86) 58%,
-            rgba(250, 248, 245, 0.97) 100%
+            rgba(255, 249, 241, 0.18) 0%,
+            rgba(255, 249, 241, 0.88) 56%,
+            rgba(255, 249, 241, 0.97) 100%
         );
     }
 }
@@ -381,7 +426,15 @@ body.sd-body {
 .sd-hero-card {
     position: relative;
     z-index: 2;
-    max-width: 650px;
+    max-width: 670px;
+    padding: 1.5rem 1.75rem;
+    border-left: 2px solid var(--sd-border-gold);
+}
+
+@media (max-width: 575.98px) {
+    .sd-hero-card {
+        padding: 1rem 1.1rem;
+    }
 }
 
 .sd-hero-title {
@@ -708,18 +761,34 @@ body.sd-body {
     box-shadow: 0 0 0 0.2rem rgba(181, 148, 91, 0.16);
 }
 
-/* Footer */
+/* Footer — Deep Wine & Antique Gold Traditional Luxury */
 .sd-footer {
-    background-color: var(--sd-bg-surface);
-    border-top: 1px solid var(--sd-border);
+    background: linear-gradient(180deg, var(--sd-wine) 0%, var(--sd-wine-deep) 100%);
+    border-top: 2px solid var(--sd-champagne);
+    color: rgba(255, 249, 241, 0.86);
+    position: relative;
+    z-index: 2;
+}
+
+.sd-footer .sd-brand-name {
+    color: #FFF9F1;
+}
+
+.sd-footer .sd-brand-sub,
+.sd-footer .text-muted-ink {
+    color: rgba(235, 207, 200, 0.82) !important;
+}
+
+.sd-footer .sd-border-subtle {
+    border-color: rgba(184, 145, 82, 0.24) !important;
 }
 
 .sd-footer-heading {
     font-size: 0.76rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--sd-ink-primary);
+    color: #E7C98B;
     margin-bottom: 1rem;
 }
 
@@ -729,15 +798,16 @@ body.sd-body {
 
 .sd-footer-links a,
 .sd-footer-legal {
-    color: var(--sd-ink-secondary);
+    color: rgba(255, 249, 241, 0.80);
     text-decoration: none;
     font-size: 0.9rem;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-block;
 }
 
 .sd-footer-links a:hover,
 .sd-footer-legal:hover {
-    color: var(--sd-champagne-dark);
+    color: #F4D89C;
 }
 
 .sd-footer-contact li {
@@ -746,7 +816,24 @@ body.sd-body {
     gap: 0.6rem;
     margin-bottom: 0.65rem;
     font-size: 0.9rem;
-    color: var(--sd-ink-secondary);
+    color: rgba(255, 249, 241, 0.82);
+}
+
+.sd-footer-btn-outline {
+    background: transparent;
+    color: #FFF9F1;
+    border: 1px solid rgba(231, 201, 139, 0.55);
+    border-radius: 999px;
+    padding: 0.45rem 1.1rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.sd-footer-btn-outline:hover {
+    background: var(--sd-champagne);
+    border-color: var(--sd-champagne);
+    color: #29231F;
 }
 
 /* Thumbnail strip on design-details */
@@ -864,8 +951,287 @@ body.sd-body {
 
 .sd-notice-soft {
     background-color: var(--sd-champagne-soft);
-    border: 1px solid rgba(181, 148, 91, 0.35);
+    border: 1px solid rgba(184, 145, 82, 0.35);
     border-radius: var(--sd-radius-sm);
     color: var(--sd-ink-primary);
+}
+
+/* ============================================================================
+   Indian Celebration Ornamental Motifs & Section Rhythm
+   ============================================================================ */
+.sd-ornament-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    margin: 0.65rem auto 1.2rem;
+    max-width: 240px;
+}
+
+.sd-ornament-divider::before,
+.sd-ornament-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--sd-champagne), transparent);
+}
+
+.sd-ornament-diamond {
+    width: 8px;
+    height: 8px;
+    background: var(--sd-champagne);
+    transform: rotate(45deg);
+    position: relative;
+    flex-shrink: 0;
+}
+
+.sd-ornamental-panel {
+    position: relative;
+    background: var(--sd-bg-surface);
+    border: 1px solid var(--sd-border-gold);
+    border-radius: var(--sd-radius-lg);
+    box-shadow: var(--sd-shadow-soft);
+}
+
+.sd-corner-ornament {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    pointer-events: none;
+    color: var(--sd-champagne);
+    opacity: 0.68;
+}
+
+.sd-corner-tl { top: 12px; left: 12px; }
+.sd-corner-tr { top: 12px; right: 12px; transform: scaleX(-1); }
+.sd-corner-bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+.sd-corner-br { bottom: 12px; right: 12px; transform: scale(-1); }
+
+/* Subtle Contextual Celebration Category Themes */
+.sd-cat-card {
+    border-top: 3px solid var(--sd-champagne);
+}
+
+.sd-cat-theme-wedding { border-top-color: var(--sd-wine); }
+.sd-cat-theme-wedding .sd-cat-accent { color: var(--sd-wine) !important; }
+
+.sd-cat-theme-haldi { border-top-color: var(--sd-marigold); }
+.sd-cat-theme-haldi .sd-cat-accent { color: #A66E08 !important; }
+
+.sd-cat-theme-engagement { border-top-color: var(--sd-terracotta); }
+.sd-cat-theme-engagement .sd-cat-accent { color: var(--sd-terracotta) !important; }
+
+.sd-cat-theme-kids { border-top-color: #C98A7B; }
+.sd-cat-theme-kids .sd-cat-accent { color: #9C5B4D !important; }
+
+.sd-cat-theme-birthday { border-top-color: var(--sd-champagne); }
+.sd-cat-theme-birthday .sd-cat-accent { color: var(--sd-champagne-dark) !important; }
+
+.sd-cat-theme-baby { border-top-color: var(--sd-sage); }
+.sd-cat-theme-baby .sd-cat-accent { color: #676D4D !important; }
+
+.sd-cat-theme-corporate { border-top-color: var(--sd-ink-primary); }
+.sd-cat-theme-corporate .sd-cat-accent { color: var(--sd-ink-primary) !important; }
+
+.sd-cat-theme-festive { border-top-color: var(--sd-terracotta); }
+.sd-cat-theme-festive .sd-cat-accent { color: var(--sd-terracotta) !important; }
+
+/* ============================================================================
+   Homepage Owner Introduction Section
+   ============================================================================ */
+.sd-owner-section {
+    background: linear-gradient(180deg, var(--sd-bg-sand) 0%, var(--sd-bg-canvas) 100%);
+    border-top: 1px solid var(--sd-border);
+    border-bottom: 1px solid var(--sd-border);
+}
+
+.sd-owner-frame {
+    position: relative;
+    padding: 0.85rem;
+    background: var(--sd-bg-surface);
+    border: 1px solid var(--sd-border-gold);
+    border-radius: var(--sd-radius-lg);
+    box-shadow: var(--sd-shadow-card);
+}
+
+.sd-owner-frame-inner {
+    border-radius: calc(var(--sd-radius-lg) - 8px);
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: linear-gradient(145deg, var(--sd-bg-sand) 0%, #F4E7D5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.sd-owner-frame-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sd-owner-placeholder {
+    text-align: center;
+    padding: 2rem;
+    color: var(--sd-ink-secondary);
+}
+
+.sd-owner-monogram-lg {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    border: 1.5px solid var(--sd-champagne);
+    background: linear-gradient(135deg, var(--sd-wine), var(--sd-champagne-dark));
+    color: #FFF9F1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--sd-font-editorial);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.sd-owner-signature {
+    font-family: var(--sd-font-editorial);
+    font-style: italic;
+    font-size: 1.45rem;
+    color: var(--sd-wine);
+    line-height: 1.3;
+}
+
+/* ============================================================================
+   Signature Floating Celebration Atmosphere (Strictly Non-Blocking Background)
+   ============================================================================ */
+.sd-atmosphere-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.sd-balloon-float {
+    position: absolute;
+    bottom: -140px;
+    will-change: transform, opacity;
+    animation: sdBalloonRise var(--dur, 24s) linear var(--delay, 0s) infinite;
+    opacity: 0;
+}
+
+@keyframes sdBalloonRise {
+    0%   { transform: translate3d(0, 0, 0) rotate(-2deg); opacity: 0; }
+    12%  { opacity: var(--max-op, 0.56); }
+    50%  { transform: translate3d(var(--drift, 18px), -55vh, 0) rotate(2deg); }
+    88%  { opacity: var(--max-op, 0.50); }
+    100% { transform: translate3d(calc(var(--drift, 18px) * -0.5), -118vh, 0) rotate(-1.5deg); opacity: 0; }
+}
+
+.sd-reverse-balloon {
+    position: fixed;
+    right: clamp(1rem, 3.5vw, 2.75rem);
+    bottom: 14%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 0.45s ease;
+}
+
+.sd-gold-particle {
+    position: fixed;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+/* ============================================================================
+   IntersectionObserver Smooth Reveals & Server-Confirmed Celebration States
+   ============================================================================ */
+.sd-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sd-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.sd-celebration-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #FFF9F1 0%, #FFFFFF 55%, #FBF3E6 100%);
+    border: 1px solid var(--sd-border-gold);
+    border-radius: var(--sd-radius-md);
+}
+
+.sd-check-circle {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--sd-champagne-soft);
+    border: 1.5px solid var(--sd-champagne);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sd-wine);
+}
+
+.sd-check-svg path {
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: sdCheckDraw 0.65s ease-out 0.15s forwards;
+}
+
+@keyframes sdCheckDraw {
+    to { stroke-dashoffset: 0; }
+}
+
+.sd-petal-burst {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50% 2px 50% 2px;
+    pointer-events: none;
+    opacity: 0;
+    animation: sdPetalBurst 1.6s ease-out forwards;
+}
+
+@keyframes sdPetalBurst {
+    0%   { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 0.95; }
+    100% { transform: translate(var(--tx, 40px), var(--ty, -60px)) scale(1) rotate(180deg); opacity: 0; }
+}
+
+@media (max-width: 767.98px) {
+    .sd-balloon-float.sd-hide-mobile,
+    .sd-reverse-balloon {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .sd-atmosphere-layer,
+    .sd-reverse-balloon,
+    .sd-gold-particle,
+    .sd-petal-burst {
+        display: none !important;
+    }
+    .sd-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .sd-check-svg path {
+        stroke-dashoffset: 0;
+        animation: none;
+    }
 }
 

@@ -91,6 +91,13 @@ $recentStmt->execute([$companyId]);
 $assignments = $recentStmt->fetchAll();
 ?>
 
+<?php if (isset($_GET['registered']) && $_GET['registered'] === '1'): ?>
+    <div class="alert alert-success border-0 shadow-sm mb-4" role="status">
+        <div class="fw-bold mb-1">Welcome to Sushil Decor! Your Partner Registration Is Recorded.</div>
+        <div class="small">Thank you for joining our curated partner network. Your Unique Company ID is <strong><?= e($company['company_code']) ?></strong>. Super Admin will review and activate your studio shortly.</div>
+    </div>
+<?php endif; ?>
+
 <?php if ($company['status'] !== 'active'): ?>
     <div class="alert alert-warning border-0 shadow-sm mb-4">
         <div class="fw-bold mb-1">Account Pending Super Admin Verification</div>

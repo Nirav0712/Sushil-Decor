@@ -301,7 +301,16 @@ INSERT INTO `website_settings` (`setting_key`, `setting_group`, `setting_label`,
 ('why_choose_title', 'homepage', 'Why Choose Us Heading', 'Quiet Luxury, Verified Craftsmanship & Transparent Execution', 'text', 'active'),
 ('cta_title', 'homepage', 'Bottom Inquiry CTA Heading', 'Planning a Celebration? Let Our Design Concierge Curate Your Space.', 'text', 'active'),
 ('cta_subtitle', 'homepage', 'Bottom Inquiry CTA Subtitle', 'Share your city, celebration date, and preferred aesthetic—we connect your brief with top-tier vetted execution teams within 60 minutes.', 'textarea', 'active'),
-('footer_about', 'footer', 'Footer Editorial Blurb', 'Sushil Decor is India''s curated decoration design and lead-orchestration marketplace—bridging discerning hosts with verified regional floral and spatial artisans.', 'textarea', 'active')
+('footer_about', 'footer', 'Footer Editorial Blurb', 'Sushil Decor is India''s curated decoration design and lead-orchestration marketplace—bridging discerning hosts with verified regional floral and spatial artisans.', 'textarea', 'active'),
+('owner_section_title', 'owner', 'Owner Section Heading', 'A Little About the Heart Behind Every Celebration', 'text', 'active'),
+('owner_section_subtitle', 'owner', 'Owner Section Subheading', 'Every Beautiful Celebration Begins With a Personal Touch.', 'text', 'active'),
+('owner_name', 'owner', 'Owner / Founder Name', 'Founder & Creative Director', 'text', 'active'),
+('owner_role', 'owner', 'Owner Title / Studio Role', 'Sushil Decor Studio', 'text', 'active'),
+('owner_photo', 'owner', 'Owner Portrait Photo', '', 'image', 'active'),
+('owner_story', 'owner', 'Owner Story & Philosophy', 'Behind every beautiful celebration is a vision, a passion, and a commitment to making every detail special.\n\nAt Sushil Decor, we believe that decoration is more than arranging flowers, colours, and beautiful elements. It is about understanding emotions, celebrating relationships, and creating an atmosphere that people remember long after the occasion is over.\n\nOur approach is simple: listen carefully, understand your vision, and transform it into a thoughtfully designed celebration.\n\nWhether it is an intimate family gathering, a joyful birthday, a traditional Haldi ceremony, or a grand wedding celebration, every event deserves personal attention and creative care.', 'textarea', 'active'),
+('owner_closing', 'owner', 'Owner Signature / Closing Line', 'Because your special moments deserve something truly special.', 'text', 'active'),
+('social_instagram', 'social', 'Instagram URL', '', 'text', 'active'),
+('social_facebook', 'social', 'Facebook URL', '', 'text', 'active')
 ON DUPLICATE KEY UPDATE `setting_value` = VALUES(`setting_value`);
 
 -- ----------------------------------------------------------------------------

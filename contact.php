@@ -95,10 +95,16 @@ require_once __DIR__ . '/includes/header.php';
                     <p class="small text-muted-ink mb-4">Your inquiry creates a priority concierge brief for your selected city. Looking for a specific design? Open any design from <a href="<?= e(base_url('events.php')) ?>" class="text-champagne-dark fw-semibold">Designs &amp; Events</a> to inquire directly inside that design.</p>
 
                     <?php if ($successRef !== null): ?>
-                        <div class="alert alert-success border-0 rounded-4 p-4 mb-0">
-                            <h3 class="font-editorial fs-2 mb-2">Inquiry Received Successfully</h3>
-                            <p class="mb-2">Your reference number is <strong><?= e($successRef) ?></strong>.</p>
-                            <p class="small mb-3">Our concierge team has received your inquiry and notified verified regional execution partners.</p>
+                        <div class="sd-celebration-card p-4 p-md-5 text-center" data-sd-celebrate="1" role="status" aria-live="polite">
+                            <div class="sd-check-circle mx-auto mb-3">
+                                <svg class="sd-check-svg" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="sd-eyebrow d-block mb-1">Inquiry Received Successfully</span>
+                            <h3 class="font-editorial fs-2 mb-2 text-espresso">Your celebration journey starts here!</h3>
+                            <p class="small text-muted-ink mb-2">Thank you for choosing Sushil Decor. We&rsquo;ve received your request and will connect with you soon.</p>
+                            <p class="mb-3">Your reference number is <strong><?= e($successRef) ?></strong>.</p>
                             <a href="<?= e(base_url('events.php')) ?>" class="btn sd-btn-primary btn-sm">Explore Decoration Designs</a>
                         </div>
                     <?php else: ?>

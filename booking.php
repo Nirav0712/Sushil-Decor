@@ -169,11 +169,17 @@ require_once __DIR__ . '/includes/header.php';
             <div class="col-lg-9">
                 <div class="sd-form-card p-4 p-lg-5">
                     <?php if ($bookingCode !== null): ?>
-                        <div class="alert alert-success border-0 rounded-4 p-4 mb-0">
+                        <div class="sd-celebration-card p-4 p-md-5 text-center" data-sd-celebrate="1" role="status" aria-live="polite">
+                            <div class="sd-check-circle mx-auto mb-3">
+                                <svg class="sd-check-svg" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
                             <span class="badge bg-white text-espresso border mb-2">Status: Pending Concierge Review</span>
-                            <h3 class="font-editorial fs-2 mb-2">Booking Request Recorded</h3>
-                            <p class="mb-2">Your Booking Request Reference ID is <strong><?= e($bookingCode) ?></strong>.</p>
-                            <p class="small mb-3">Please note that this is an inquiry-stage booking request and <strong>not an automatic confirmation</strong>. The Sushil Decor team has been notified and will review availability and contact you directly to confirm next steps.</p>
+                            <h3 class="font-editorial fs-2 mb-2 text-espresso">Your celebration journey starts here!</h3>
+                            <p class="small text-muted-ink mb-2">Thank you for choosing Sushil Decor. We&rsquo;ve received your booking request and will connect with you soon.</p>
+                            <p class="mb-2">Booking Request Reference ID: <strong><?= e($bookingCode) ?></strong></p>
+                            <p class="small text-muted-ink mb-3">Please note that this is an inquiry-stage booking request and <strong>not an automatic confirmation</strong>. Our concierge team will verify venue availability and contact you directly.</p>
                             <a href="<?= e(base_url('index.php')) ?>" class="btn sd-btn-primary btn-sm">Return Home</a>
                         </div>
                     <?php else: ?>
