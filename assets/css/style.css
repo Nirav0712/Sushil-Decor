@@ -377,6 +377,9 @@ textarea:focus-visible {
 }
 
 @media (max-width: 430px) {
+    .sd-brand {
+        margin-right: 0.25rem;
+    }
     .sd-brand-monogram {
         width: 34px;
         height: 34px;
@@ -392,6 +395,25 @@ textarea:focus-visible {
     }
     .sd-city-pill-label {
         max-width: 82px;
+    }
+}
+
+@media (max-width: 379.98px) {
+    .sd-brand-monogram {
+        width: 32px;
+        height: 32px;
+        font-size: 0.92rem;
+    }
+    .sd-brand-name {
+        font-size: 1.06rem;
+    }
+    .sd-city-pill {
+        padding: 0.32rem 0.52rem;
+        font-size: 0.73rem;
+        gap: 0.25rem;
+    }
+    .sd-city-pill-label {
+        max-width: 70px;
     }
 }
 
@@ -1166,18 +1188,18 @@ textarea:focus-visible {
 
 .sd-balloon-float {
     position: absolute;
-    bottom: -140px;
+    bottom: -165px;
     will-change: transform, opacity;
-    animation: sdBalloonRise var(--dur, 24s) linear var(--delay, 0s) infinite;
+    animation: sdBalloonRise var(--dur, 28s) linear var(--delay, 0s) infinite;
     opacity: 0;
 }
 
 @keyframes sdBalloonRise {
-    0%   { transform: translate3d(0, 0, 0) rotate(-2deg); opacity: 0; }
-    12%  { opacity: var(--max-op, 0.56); }
-    50%  { transform: translate3d(var(--drift, 18px), -55vh, 0) rotate(2deg); }
-    88%  { opacity: var(--max-op, 0.50); }
-    100% { transform: translate3d(calc(var(--drift, 18px) * -0.5), -118vh, 0) rotate(-1.5deg); opacity: 0; }
+    0%   { transform: translate3d(0, 0, 0) rotate(-2.5deg); opacity: 0; }
+    10%  { opacity: var(--max-op, 0.74); }
+    50%  { transform: translate3d(var(--drift, 18px), -58vh, 0) rotate(2.5deg); opacity: var(--max-op, 0.74); }
+    90%  { opacity: calc(var(--max-op, 0.74) * 0.90); }
+    100% { transform: translate3d(calc(var(--drift, 18px) * -0.55), -122vh, 0) rotate(-1.5deg); opacity: 0; }
 }
 
 .sd-reverse-balloon {
@@ -1185,7 +1207,7 @@ textarea:focus-visible {
     right: clamp(1rem, 3.5vw, 2.75rem);
     bottom: 14%;
     pointer-events: none;
-    z-index: 0;
+    z-index: 1;
     opacity: 0;
     will-change: transform, opacity;
     transition: opacity 0.45s ease;
@@ -1262,6 +1284,19 @@ textarea:focus-visible {
 }
 
 @media (max-width: 767.98px) {
+    .sd-atmosphere-layer {
+        opacity: 0.82;
+    }
+    .sd-balloon-float {
+        width: 40px !important;
+        height: auto !important;
+    }
+    .sd-atmosphere-layer > svg:nth-of-type(2) {
+        left: -6px !important;
+    }
+    .sd-atmosphere-layer > svg:nth-of-type(7) {
+        left: 84% !important;
+    }
     .sd-balloon-float.sd-hide-mobile,
     .sd-reverse-balloon {
         display: none !important;
@@ -1271,10 +1306,12 @@ textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .sd-atmosphere-layer,
+    .sd-balloon-float,
     .sd-reverse-balloon,
     .sd-gold-particle,
     .sd-petal-burst {
         display: none !important;
+        animation: none !important;
     }
     .sd-reveal {
         opacity: 1;

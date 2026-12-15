@@ -351,19 +351,37 @@ require_once __DIR__ . '/includes/header.php';
         <div class="row g-4" id="cityDiscoveryServices">
             <?php foreach (array_slice($services, 0, 6) as $idx => $srv): ?>
                 <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="<?= ($idx % 3) * 70 ?>">
-                    <div class="sd-service-card">
-                        <div class="d-flex justify-content-between align-items-start mb-2">
-                            <div class="sd-service-icon mb-0">
-                                <i data-lucide="<?= e($srv['icon_name'] ?: 'sparkles') ?>" class="sd-icon-md"></i>
-                            </div>
-                            <span class="sd-price-badge">From <?= e(format_inr($srv['effective_price'] !== null ? (float) $srv['effective_price'] : null)) ?></span>
-                        </div>
-                        <h4 class="font-editorial fs-4 mt-3 mb-2"><?= e($srv['name']) ?></h4>
-                        <p class="small text-muted-ink mb-3"><?= e($srv['short_description']) ?></p>
-                        <a href="<?= e(base_url('contact.php?service=' . urlencode($srv['slug']) . ($selectedCity ? '&city=' . urlencode($selectedCity['slug']) : '') . '#contact-form')) ?>" class="small fw-semibold text-champagne-dark text-decoration-none">
-                            Inquire<?= $selectedCity ? ' in ' . e($selectedCity['name']) : '' ?> &rarr;
+                    <article class="sd-card-editorial">
+                        <a href="<?= e(base_url('service-details.php?slug=' . urlencode($srv['slug']))) ?>" class="sd-card-media d-block">
+                            <img src="<?= e(asset_url($srv['cover_image'] ?: 'assets/images/designs/design-ivory-garden.jpg')) ?>" alt="<?= e($srv['cover_image_alt'] ?: $srv['name']) ?>" loading="lazy">
+                            <?php if ($selectedCity): ?>
+                                <span class="sd-tag-pill"><?= e($selectedCity['name']) ?></span>
+                            <?php elseif (!empty($srv['service_location'])): ?>
+                                <span class="sd-tag-pill"><?= e($srv['service_location']) ?></span>
+                            <?php endif; ?>
                         </a>
-                    </div>
+                        <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="text-champagne-dark d-inline-flex align-items-center gap-1 small fw-semibold">
+                                        <i data-lucide="<?= e($srv['icon_name'] ?: 'sparkles') ?>" class="sd-icon-xs"></i>
+                                        <?= e($srv['category_name'] ?: 'Celebration Decor') ?>
+                                    </span>
+                                    <span class="sd-price-badge">From <?= e(format_inr($srv['effective_price'] !== null ? (float) $srv['effective_price'] : null)) ?></span>
+                                </div>
+                                <h4 class="font-editorial fs-4 mt-1 mb-2">
+                                    <a href="<?= e(base_url('service-details.php?slug=' . urlencode($srv['slug']))) ?>" class="text-espresso text-decoration-none">
+                                        <?= e($srv['name']) ?>
+                                    </a>
+                                </h4>
+                                <p class="small text-muted-ink mb-3"><?= e($srv['short_description']) ?></p>
+                            </div>
+                            <a href="<?= e(base_url('service-details.php?slug=' . urlencode($srv['slug']))) ?>" class="small fw-semibold text-champagne-dark text-decoration-none d-inline-flex align-items-center gap-1">
+                                <span>Explore Service &amp; Inquire</span>
+                                <i data-lucide="arrow-up-right" class="sd-icon-xs"></i>
+                            </a>
+                        </div>
+                    </article>
                 </div>
             <?php endforeach; ?>
         </div>

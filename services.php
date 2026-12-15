@@ -58,8 +58,8 @@ require_once __DIR__ . '/includes/header.php';
                 <?php foreach ($services as $idx => $srv): ?>
                     <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="<?= ($idx % 3) * 60 ?>">
                         <article class="sd-card-editorial">
-                            <div class="sd-card-media">
-                                <img src="<?= e(asset_url($srv['cover_image'] ?: 'assets/images/designs/design-ivory-garden.jpg')) ?>" alt="<?= e($srv['name']) ?>" loading="lazy">
+                            <a href="<?= e(base_url('service-details.php?slug=' . urlencode($srv['slug']))) ?>" class="sd-card-media d-block">
+                                <img src="<?= e(asset_url($srv['cover_image'] ?: 'assets/images/designs/design-ivory-garden.jpg')) ?>" alt="<?= e($srv['cover_image_alt'] ?: $srv['name']) ?>" loading="lazy">
                                 <?php if ($selectedCity): ?>
                                     <span class="sd-tag-pill">Available in <?= e($selectedCity['name']) ?></span>
                                 <?php elseif (!empty($srv['is_featured'])): ?>
@@ -67,7 +67,7 @@ require_once __DIR__ . '/includes/header.php';
                                 <?php elseif (!empty($srv['category_name'])): ?>
                                     <span class="sd-tag-pill"><?= e($srv['category_name']) ?></span>
                                 <?php endif; ?>
-                            </div>
+                            </a>
                             <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
                                 <div>
                                     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -77,11 +77,15 @@ require_once __DIR__ . '/includes/header.php';
                                         </span>
                                         <span class="sd-price-badge">From <?= e(format_inr($srv['effective_price'] !== null ? (float) $srv['effective_price'] : null)) ?></span>
                                     </div>
-                                    <h2 class="font-editorial fs-3 mb-2"><?= e($srv['name']) ?></h2>
-                                    <p class="small text-muted-ink mb-3"><?= e($srv['full_description'] ?: $srv['short_description']) ?></p>
+                                    <h2 class="font-editorial fs-3 mb-2">
+                                        <a href="<?= e(base_url('service-details.php?slug=' . urlencode($srv['slug']))) ?>" class="text-espresso text-decoration-none">
+                                            <?= e($srv['name']) ?>
+                                        </a>
+                                    </h2>
+                                    <p class="small text-muted-ink mb-3"><?= e($srv['short_description'] ?: $srv['full_description']) ?></p>
 
                                     <?php if (!empty($srv['included_details'])): ?>
-                                        <?php $lines = array_slice(array_filter(array_map('trim', explode("\n", (string) $srv['included_details']))), 0, 4); ?>
+                                        <?php $lines = array_slice(array_filter(array_map('trim', explode("\n", (string) $srv['included_details']))), 0, 3); ?>
                                         <?php if ($lines !== []): ?>
                                             <ul class="list-unstyled small text-muted-ink border-top sd-border-subtle pt-2 mb-3">
                                                 <?php foreach ($lines as $incLine): ?>
@@ -106,9 +110,14 @@ require_once __DIR__ . '/includes/header.php';
                                         </div>
                                     <?php endif; ?>
                                 </div>
-                                <a href="<?= e(base_url('contact.php?service=' . urlencode($srv['slug']) . ($selectedCity ? '&city=' . urlencode($selectedCity['slug']) : '') . '#contact-form')) ?>" class="btn sd-btn-outline btn-sm w-100">
-                                    Request Service Quote
-                                </a>
+                                <div class="d-flex gap-2">
+                                    <a href="<?= e(base_url('service-details.php?slug=' . urlencode($srv['slug']))) ?>" class="btn sd-btn-primary btn-sm flex-grow-1">
+                                        View Service Details
+                                    </a>
+                                    <a href="<?= e(base_url('contact.php?service=' . urlencode($srv['slug']) . ($selectedCity ? '&city=' . urlencode($selectedCity['slug']) : '') . '#contact-form')) ?>" class="btn sd-btn-outline btn-sm">
+                                        Inquire
+                                    </a>
+                                </div>
                             </div>
                         </article>
                     </div>

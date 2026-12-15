@@ -173,6 +173,69 @@ function clear_rate_limit(string $actionKey): void
 }
 
 /**
+ * Optimize uploaded JPG/PNG/WebP images cleanly with GD when available.
+ * Never alters original file if GD cannot read/write a given format cleanly.
+ */
+function optimize_uploaded_image(string $filePath, string $mime, int $maxWidth = 1600): void
+{
+    if (!extension_loaded('gd') || !is_file($filePath)) {
+        return;
+    }
+
+    $info = @getimagesize($filePath);
+    if ($info === false || empty($info[0]) || empty($info[1])) {
+        return;
+    }
+
+    [$origW, $origH] = [(int) $info[0], (int) $info[1]];
+    $src = match ($mime) {
+        'image/jpeg' => function_exists('imagecreatefromjpeg') ? @imagecreatefromjpeg($filePath) : false,
+        'image/png'  => function_exists('imagecreatefrompng') ? @imagecreatefrompng($filePath) : false,
+        'image/webp' => function_exists('imagecreatefromwebp') ? @imagecreatefromwebp($filePath) : false,
+        default      => false,
+    };
+
+    if (!$src) {
+        return;
+    }
+
+    $target = $src;
+    if ($origW > $maxWidth && $maxWidth > 0) {
+        $newW = $maxWidth;
+        $newH = max(1, (int) round(($origH / $origW) * $newW));
+        $resized = imagecreatetruecolor($newW, $newH);
+        if ($resized) {
+            if ($mime === 'image/png' || $mime === 'image/webp') {
+                imagealphablending($resized, false);
+                imagesavealpha($resized, true);
+                $transparent = imagecolorallocatealpha($resized, 0, 0, 0, 127);
+                imagefilledrectangle($resized, 0, 0, $newW, $newH, $transparent);
+            }
+            if (imagecopyresampled($resized, $src, 0, 0, 0, 0, $newW, $newH, $origW, $origH)) {
+                $target = $resized;
+            } else {
+                imagedestroy($resized);
+            }
+        }
+    }
+
+    if ($mime === 'image/jpeg' && function_exists('imagejpeg')) {
+        @imagejpeg($target, $filePath, 84);
+    } elseif ($mime === 'image/png' && function_exists('imagepng')) {
+        imagealphablending($target, false);
+        imagesavealpha($target, true);
+        @imagepng($target, $filePath, 6);
+    } elseif ($mime === 'image/webp' && function_exists('imagewebp')) {
+        @imagewebp($target, $filePath, 82);
+    }
+
+    if ($target !== $src) {
+        imagedestroy($target);
+    }
+    imagedestroy($src);
+}
+
+/**
  * Sanitize and validate uploaded image file strictly via finfo MIME check.
  *
  * @return array{ok: bool, path?: string, error?: string}
@@ -214,6 +277,8 @@ function handle_secure_image_upload(array $file, string $subDir, int $maxBytes =
     if (!move_uploaded_file($file['tmp_name'], $targetPath)) {
         return ['ok' => false, 'error' => 'Failed to store uploaded file safely.'];
     }
+
+    optimize_uploaded_image($targetPath, $mime);
 
     return ['ok' => true, 'path' => 'uploads/' . $safeSubDir . '/' . $filename];
 }

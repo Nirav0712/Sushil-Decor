@@ -11,6 +11,7 @@ $categories = get_event_categories(false);
 $designs = get_decoration_designs(null, false, 100);
 
 $preDesignSlug = trim((string) ($_GET['design'] ?? ''));
+$preServiceSlug = trim((string) ($_GET['service'] ?? ''));
 $preDesignId = '';
 $preCatId = '';
 foreach ($designs as $d) {
@@ -18,6 +19,12 @@ foreach ($designs as $d) {
         $preDesignId = (string) $d['id'];
         $preCatId = (string) $d['category_id'];
         break;
+    }
+}
+if ($preCatId === '' && $preServiceSlug !== '') {
+    $preService = get_service_by_slug($preServiceSlug, false);
+    if ($preService && !empty($preService['event_category_id'])) {
+        $preCatId = (string) $preService['event_category_id'];
     }
 }
 

@@ -299,15 +299,27 @@ CREATE TABLE IF NOT EXISTS `services` (
     `name` VARCHAR(140) NOT NULL,
     `slug` VARCHAR(160) NOT NULL,
     `event_category_id` BIGINT UNSIGNED DEFAULT NULL,
+    `service_location` VARCHAR(160) NOT NULL DEFAULT 'Ahmedabad, Gujarat',
     `short_description` VARCHAR(260) DEFAULT NULL,
     `full_description` TEXT DEFAULT NULL,
     `included_details` TEXT DEFAULT NULL,
+    `key_features` TEXT DEFAULT NULL,
+    `why_choose_us` TEXT DEFAULT NULL,
+    `faqs_json` LONGTEXT DEFAULT NULL,
     `icon_name` VARCHAR(60) NOT NULL DEFAULT 'flower-2',
     `cover_image` VARCHAR(255) DEFAULT NULL,
+    `cover_image_alt` VARCHAR(200) DEFAULT NULL,
     `starting_price` DECIMAL(10,2) DEFAULT NULL,
     `is_featured` TINYINT(1) NOT NULL DEFAULT 1,
     `seo_title` VARCHAR(180) DEFAULT NULL,
     `seo_description` VARCHAR(320) DEFAULT NULL,
+    `seo_focus_keyword` VARCHAR(140) DEFAULT NULL,
+    `seo_secondary_keywords` VARCHAR(320) DEFAULT NULL,
+    `canonical_url` VARCHAR(255) DEFAULT NULL,
+    `og_title` VARCHAR(180) DEFAULT NULL,
+    `og_description` VARCHAR(320) DEFAULT NULL,
+    `og_image` VARCHAR(255) DEFAULT NULL,
+    `robots_directive` VARCHAR(40) NOT NULL DEFAULT 'index, follow',
     `status` ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
     `sort_order` INT UNSIGNED NOT NULL DEFAULT 0,
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -317,6 +329,24 @@ CREATE TABLE IF NOT EXISTS `services` (
     KEY `idx_services_category` (`event_category_id`),
     KEY `idx_services_status_featured` (`status`, `is_featured`, `sort_order`),
     CONSTRAINT `fk_services_category` FOREIGN KEY (`event_category_id`) REFERENCES `event_categories` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------------------------------------------------------
+-- 13b. service_images (Multi-image gallery per service)
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `service_images` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `service_id` BIGINT UNSIGNED NOT NULL,
+    `image_path` VARCHAR(255) NOT NULL,
+    `alt_text` VARCHAR(200) DEFAULT NULL,
+    `caption` VARCHAR(255) DEFAULT NULL,
+    `is_primary` TINYINT(1) NOT NULL DEFAULT 0,
+    `sort_order` INT UNSIGNED NOT NULL DEFAULT 0,
+    `status` ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    KEY `idx_service_images_service` (`service_id`, `is_primary`, `sort_order`),
+    CONSTRAINT `fk_service_images_service` FOREIGN KEY (`service_id`) REFERENCES `services` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------------------------------------------------------

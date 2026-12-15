@@ -67,7 +67,7 @@ $fbUrl = trim(get_setting('social_facebook', ''));
                     <?php endforeach; ?>
                     <?php foreach (array_slice($footerServices, 0, 2) as $fs): ?>
                         <li>
-                            <a href="<?= e(base_url('services.php')) ?>">
+                            <a href="<?= e(base_url('service-details.php?slug=' . urlencode($fs['slug']))) ?>">
                                 <?= e($fs['name']) ?>
                             </a>
                         </li>

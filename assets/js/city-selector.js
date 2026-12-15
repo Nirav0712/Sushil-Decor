@@ -67,23 +67,40 @@
             if (services.length === 0) {
                 discoveryServicesGrid.innerHTML = '<div class="col-12"><div class="alert alert-light border text-muted-ink mb-0">No active services matched for this city yet. Submit a custom inquiry and our concierge will assist.</div></div>';
             } else {
-                discoveryServicesGrid.innerHTML = services.slice(0, 6).map((srv) => `
+                discoveryServicesGrid.innerHTML = services.slice(0, 6).map((srv) => {
+                    const imgPath = srv.cover_image || 'assets/images/designs/design-ivory-garden.jpg';
+                    const imgSrc = /^https?:\/\//i.test(imgPath) ? imgPath : apiPath(imgPath);
+                    const detailHref = `${apiPath('service-details.php')}?slug=${encodeURIComponent(srv.slug)}`;
+                    return `
                     <div class="col-md-6 col-lg-4">
-                        <div class="sd-service-card">
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <div class="sd-service-icon mb-0">
-                                    <i data-lucide="${escapeHtml(srv.icon_name || 'sparkles')}" class="sd-icon-md"></i>
-                                </div>
-                                <span class="sd-price-badge">From ${escapeHtml(formatInr(srv.effective_price || srv.starting_price))}</span>
-                            </div>
-                            <h5 class="font-editorial fs-4 mt-3 mb-2">${escapeHtml(srv.name)}</h5>
-                            <p class="small text-muted-ink mb-3">${escapeHtml(srv.short_description || '')}</p>
-                            <a href="${apiPath('contact.php')}?service=${encodeURIComponent(srv.slug)}&city=${encodeURIComponent(city ? city.slug : '')}#contact-form" class="small fw-semibold text-champagne text-decoration-none">
-                                Inquire in ${escapeHtml(city ? city.name : 'Your City')} &rarr;
+                        <article class="sd-card-editorial">
+                            <a href="${detailHref}" class="sd-card-media d-block">
+                                <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(srv.cover_image_alt || srv.name)}" loading="lazy">
+                                ${city ? `<span class="sd-tag-pill">${escapeHtml(city.name)}</span>` : ''}
                             </a>
-                        </div>
+                            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="text-champagne-dark d-inline-flex align-items-center gap-1 small fw-semibold">
+                                            <i data-lucide="${escapeHtml(srv.icon_name || 'sparkles')}" class="sd-icon-xs"></i>
+                                            ${escapeHtml(srv.category_name || 'Celebration Decor')}
+                                        </span>
+                                        <span class="sd-price-badge">From ${escapeHtml(formatInr(srv.effective_price || srv.starting_price))}</span>
+                                    </div>
+                                    <h5 class="font-editorial fs-4 mt-1 mb-2">
+                                        <a href="${detailHref}" class="text-espresso text-decoration-none">${escapeHtml(srv.name)}</a>
+                                    </h5>
+                                    <p class="small text-muted-ink mb-3">${escapeHtml(srv.short_description || '')}</p>
+                                </div>
+                                <a href="${detailHref}" class="small fw-semibold text-champagne-dark text-decoration-none d-inline-flex align-items-center gap-1">
+                                    <span>Explore Service &amp; Inquire</span>
+                                    <i data-lucide="arrow-up-right" class="sd-icon-xs"></i>
+                                </a>
+                            </div>
+                        </article>
                     </div>
-                `).join('');
+                `;
+                }).join('');
                 if (window.lucide) {
                     window.lucide.createIcons();
                 }

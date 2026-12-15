@@ -19,36 +19,48 @@ $staticRoutes = [
 
 $categories = get_event_categories(false);
 $designs = get_decoration_designs(null, false, 500);
+$services = get_services(null, false);
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 
-foreach ($staticRoutes as $item) {
+$emittedLocs = [];
+$emitUrl = static function (string $loc, string $changefreq, string $priority, ?string $lastmod = null) use (&$emittedLocs): void {
+    if (isset($emittedLocs[$loc])) {
+        return;
+    }
+    $emittedLocs[$loc] = true;
     echo "  <url>\n";
-    echo '    <loc>' . htmlspecialchars($item['loc'], ENT_XML1, 'UTF-8') . "</loc>\n";
-    echo '    <changefreq>' . $item['changefreq'] . "</changefreq>\n";
-    echo '    <priority>' . $item['priority'] . "</priority>\n";
+    echo '    <loc>' . htmlspecialchars($loc, ENT_XML1, 'UTF-8') . "</loc>\n";
+    if ($lastmod !== null && $lastmod !== '') {
+        echo '    <lastmod>' . htmlspecialchars($lastmod, ENT_XML1, 'UTF-8') . "</lastmod>\n";
+    }
+    echo '    <changefreq>' . $changefreq . "</changefreq>\n";
+    echo '    <priority>' . $priority . "</priority>\n";
     echo "  </url>\n";
+};
+
+foreach ($staticRoutes as $item) {
+    $emitUrl($item['loc'], $item['changefreq'], $item['priority']);
 }
 
 foreach ($categories as $cat) {
-    $loc = absolute_url('event-details.php?slug=' . rawurlencode((string) $cat['slug']));
-    echo "  <url>\n";
-    echo '    <loc>' . htmlspecialchars($loc, ENT_XML1, 'UTF-8') . "</loc>\n";
-    echo "    <changefreq>weekly</changefreq>\n";
-    echo "    <priority>0.8</priority>\n";
-    echo "  </url>\n";
+    $emitUrl(absolute_url('event-details.php?slug=' . rawurlencode((string) $cat['slug'])), 'weekly', '0.8');
 }
 
 foreach ($designs as $des) {
-    $loc = absolute_url('design-details.php?slug=' . rawurlencode((string) $des['slug']));
     $lastmod = !empty($des['updated_at']) ? date('Y-m-d', strtotime((string) $des['updated_at'])) : date('Y-m-d');
-    echo "  <url>\n";
-    echo '    <loc>' . htmlspecialchars($loc, ENT_XML1, 'UTF-8') . "</loc>\n";
-    echo '    <lastmod>' . $lastmod . "</lastmod>\n";
-    echo "    <changefreq>weekly</changefreq>\n";
-    echo "    <priority>0.8</priority>\n";
-    echo "  </url>\n";
+    $emitUrl(absolute_url('design-details.php?slug=' . rawurlencode((string) $des['slug'])), 'weekly', '0.8', $lastmod);
+}
+
+foreach ($services as $srv) {
+    $robots = strtolower(trim((string) ($srv['robots_directive'] ?? 'index, follow')));
+    if (str_contains($robots, 'noindex')) {
+        continue;
+    }
+    $loc = !empty($srv['canonical_url']) ? trim((string) $srv['canonical_url']) : absolute_url('service-details.php?slug=' . rawurlencode((string) $srv['slug']));
+    $lastmod = !empty($srv['updated_at']) ? date('Y-m-d', strtotime((string) $srv['updated_at'])) : date('Y-m-d');
+    $emitUrl($loc, 'weekly', '0.9', $lastmod);
 }
 
 echo "</urlset>\n";

@@ -17,7 +17,11 @@ function load_env_file(string $envPath): void
         return;
     }
 
-    foreach ($lines as $line) {
+    foreach ($lines as $idx => $line) {
+        if ($idx === 0 && str_starts_with($line, "\xEF\xBB\xBF")) {
+            $line = substr($line, 3);
+        }
+
         $trimmed = trim($line);
         if ($trimmed === '' || str_starts_with($trimmed, '#')) {
             continue;
@@ -28,16 +32,25 @@ function load_env_file(string $envPath): void
         }
 
         $key = trim(substr($trimmed, 0, $pos));
-        $val = trim(substr($trimmed, $pos + 1));
-
-        if ($val !== '' && (
-            (str_starts_with($val, '"') && str_ends_with($val, '"')) ||
-            (str_starts_with($val, "'") && str_ends_with($val, "'"))
-        )) {
-            $val = substr($val, 1, -1);
+        if ($key === '') {
+            continue;
         }
 
-        if ($key !== '' && getenv($key) === false) {
+        $val = trim(substr($trimmed, $pos + 1));
+        if (strlen($val) >= 2) {
+            if (str_starts_with($val, '"') && str_ends_with($val, '"')) {
+                $val = strtr(substr($val, 1, -1), ['\\"' => '"', '\\\\' => '\\']);
+            } elseif (str_starts_with($val, "'") && str_ends_with($val, "'")) {
+                $val = substr($val, 1, -1);
+            }
+        }
+
+        $existingEnv = $_ENV[$key] ?? null;
+        $existingGetenv = getenv($key);
+        $hasServerOverride = ($existingEnv !== null && $existingEnv !== '')
+            || ($existingGetenv !== false && $existingGetenv !== '');
+
+        if (!$hasServerOverride) {
             putenv($key . '=' . $val);
             $_ENV[$key] = $val;
         }
@@ -51,9 +64,13 @@ load_env_file(APP_ROOT . DIRECTORY_SEPARATOR . '.env');
  */
 function env_val(string $key, ?string $default = null): ?string
 {
-    $val = $_ENV[$key] ?? getenv($key);
-    if ($val === false || $val === null || $val === '') {
-        return $default;
+    $val = $_ENV[$key] ?? null;
+    if ($val === null || $val === '') {
+        $gv = getenv($key);
+        if ($gv === false || $gv === '') {
+            return $default;
+        }
+        $val = $gv;
     }
     return (string) $val;
 }

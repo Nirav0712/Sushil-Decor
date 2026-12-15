@@ -13,7 +13,7 @@ $siteName = get_setting('site_name', 'Sushil Decor');
 $currentScript = basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
 
 $defaultCanonicalPath = $currentScript === 'index.php' ? '' : $currentScript;
-if (!empty($_GET['slug']) && in_array($currentScript, ['event-details.php', 'design-details.php'], true)) {
+if (!empty($_GET['slug']) && in_array($currentScript, ['event-details.php', 'design-details.php', 'service-details.php'], true)) {
     $defaultCanonicalPath .= '?slug=' . rawurlencode((string) $_GET['slug']);
 }
 $canonicalUrl = !empty($seo['canonical_url']) ? (string) $seo['canonical_url'] : absolute_url($defaultCanonicalPath);
@@ -66,56 +66,116 @@ $jsonLdBlocks = $jsonLdBlocks ?? [];
 <?php if ($pageKey === 'home'): ?>
 <!-- Signature Floating Celebration Atmosphere (strictly behind content, pointer-events: none) -->
 <div class="sd-atmosphere-layer" id="sdAtmosphereLayer" aria-hidden="true">
-    <!-- 3 Translucent Balloons on Initial Load -->
-    <svg class="sd-balloon-float" style="left: 7%; --dur: 25s; --delay: 0s; --drift: 22px; --max-op: 0.56;" width="58" height="92" viewBox="0 0 64 104" fill="none">
+    <!-- Shared Translucent Indian Celebration Balloon Gradients -->
+    <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" focusable="false">
         <defs>
-            <radialGradient id="sdBalChampagne" cx="35%" cy="28%" r="68%">
-                <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.92"/>
-                <stop offset="55%" stop-color="#E7C98B" stop-opacity="0.46"/>
-                <stop offset="100%" stop-color="#B89152" stop-opacity="0.34"/>
+            <radialGradient id="sdBalChampagne" cx="34%" cy="26%" r="70%">
+                <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.95"/>
+                <stop offset="52%" stop-color="#E7C98B" stop-opacity="0.74"/>
+                <stop offset="100%" stop-color="#B89152" stop-opacity="0.68"/>
+            </radialGradient>
+            <radialGradient id="sdBalIvory" cx="34%" cy="26%" r="70%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+                <stop offset="58%" stop-color="#F8F0E5" stop-opacity="0.80"/>
+                <stop offset="100%" stop-color="#D8BE9A" stop-opacity="0.66"/>
+            </radialGradient>
+            <radialGradient id="sdBalBlush" cx="34%" cy="28%" r="70%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94"/>
+                <stop offset="56%" stop-color="#EBCFC8" stop-opacity="0.78"/>
+                <stop offset="100%" stop-color="#D1958B" stop-opacity="0.68"/>
+            </radialGradient>
+            <radialGradient id="sdBalPeach" cx="34%" cy="28%" r="70%">
+                <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.94"/>
+                <stop offset="56%" stop-color="#F5D3BA" stop-opacity="0.76"/>
+                <stop offset="100%" stop-color="#D89268" stop-opacity="0.66"/>
+            </radialGradient>
+            <radialGradient id="sdBalRose" cx="34%" cy="28%" r="70%">
+                <stop offset="0%" stop-color="#FFF8F6" stop-opacity="0.92"/>
+                <stop offset="56%" stop-color="#DFB1A9" stop-opacity="0.76"/>
+                <stop offset="100%" stop-color="#A9573F" stop-opacity="0.65"/>
+            </radialGradient>
+            <radialGradient id="sdBalMarigold" cx="34%" cy="26%" r="70%">
+                <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0.94"/>
+                <stop offset="56%" stop-color="#F5CF7A" stop-opacity="0.74"/>
+                <stop offset="100%" stop-color="#E9A52B" stop-opacity="0.66"/>
             </radialGradient>
         </defs>
-        <ellipse cx="32" cy="34" rx="22" ry="28" fill="url(#sdBalChampagne)" stroke="#B89152" stroke-opacity="0.42" stroke-width="1"/>
-        <ellipse cx="24" cy="24" rx="5" ry="9" transform="rotate(-18 24 24)" fill="#FFFFFF" fill-opacity="0.58"/>
-        <polygon points="32,62 28,67 36,67" fill="#B89152" fill-opacity="0.45"/>
-        <path d="M32 67 Q36 80 29 90 T33 102" stroke="#B89152" stroke-opacity="0.38" stroke-width="1" fill="none"/>
     </svg>
 
-    <svg class="sd-balloon-float" style="left: 84%; --dur: 28s; --delay: 2.5s; --drift: -18px; --max-op: 0.50;" width="50" height="84" viewBox="0 0 64 104" fill="none">
-        <defs>
-            <radialGradient id="sdBalBlush" cx="34%" cy="30%" r="68%">
-                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88"/>
-                <stop offset="60%" stop-color="#EBCFC8" stop-opacity="0.52"/>
-                <stop offset="100%" stop-color="#C98A7B" stop-opacity="0.34"/>
-            </radialGradient>
-        </defs>
-        <ellipse cx="32" cy="34" rx="21" ry="27" fill="url(#sdBalBlush)" stroke="#C98A7B" stroke-opacity="0.38" stroke-width="1"/>
-        <ellipse cx="24" cy="24" rx="4.5" ry="8" transform="rotate(-16 24 24)" fill="#FFFFFF" fill-opacity="0.55"/>
-        <polygon points="32,61 28,66 36,66" fill="#C98A7B" fill-opacity="0.42"/>
-        <path d="M32 66 Q28 80 35 90 T31 102" stroke="#B89152" stroke-opacity="0.35" stroke-width="1" fill="none"/>
+    <!-- 8 Varied Translucent Balloons (Small 46-50px, Medium 60-68px, Large 80-86px) -->
+    <!-- 1. Left Large Champagne Gold -->
+    <svg class="sd-balloon-float" style="left: 4%; --dur: 27s; --delay: -4s; --drift: 20px; --max-op: 0.78;" width="86" height="138" viewBox="0 0 64 104" fill="none">
+        <ellipse cx="32" cy="34" rx="22" ry="28" fill="url(#sdBalChampagne)" stroke="#B89152" stroke-opacity="0.52" stroke-width="0.9"/>
+        <ellipse cx="23.5" cy="23" rx="5.5" ry="10" transform="rotate(-18 23.5 23)" fill="#FFFFFF" fill-opacity="0.68"/>
+        <ellipse cx="42" cy="46" rx="2.5" ry="4" transform="rotate(15 42 46)" fill="#FFFFFF" fill-opacity="0.28"/>
+        <polygon points="32,62 28,67 36,67" fill="#B89152" fill-opacity="0.62"/>
+        <path d="M32 67 Q36 80 29 91 T33 103" stroke="#B89152" stroke-opacity="0.48" stroke-width="0.95" fill="none"/>
     </svg>
 
-    <svg class="sd-balloon-float sd-hide-mobile" style="left: 52%; --dur: 31s; --delay: 5.5s; --drift: 14px; --max-op: 0.44;" width="42" height="72" viewBox="0 0 64 104" fill="none">
-        <defs>
-            <radialGradient id="sdBalIvory" cx="35%" cy="28%" r="70%">
-                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
-                <stop offset="65%" stop-color="#F8F0E5" stop-opacity="0.58"/>
-                <stop offset="100%" stop-color="#D8C2A2" stop-opacity="0.32"/>
-            </radialGradient>
-        </defs>
-        <ellipse cx="32" cy="34" rx="21" ry="27" fill="url(#sdBalIvory)" stroke="#B89152" stroke-opacity="0.32" stroke-width="1"/>
-        <ellipse cx="24" cy="24" rx="4" ry="7.5" transform="rotate(-18 24 24)" fill="#FFFFFF" fill-opacity="0.65"/>
-        <polygon points="32,61 29,65 35,65" fill="#B89152" fill-opacity="0.38"/>
-        <path d="M32 65 Q35 79 30 91 T32 102" stroke="#B89152" stroke-opacity="0.32" stroke-width="1" fill="none"/>
+    <!-- 2. Right Medium Blush Pink -->
+    <svg class="sd-balloon-float" style="left: 87%; --dur: 24s; --delay: -9s; --drift: -22px; --max-op: 0.75;" width="66" height="106" viewBox="0 0 64 104" fill="none">
+        <ellipse cx="32" cy="34" rx="21.5" ry="27.5" fill="url(#sdBalBlush)" stroke="#C98A7B" stroke-opacity="0.48" stroke-width="0.9"/>
+        <ellipse cx="23.5" cy="23.5" rx="5" ry="9" transform="rotate(-16 23.5 23.5)" fill="#FFFFFF" fill-opacity="0.66"/>
+        <polygon points="32,61.5 28,66.5 36,66.5" fill="#C98A7B" fill-opacity="0.58"/>
+        <path d="M32 66.5 Q28 80 35 91 T31 103" stroke="#B89152" stroke-opacity="0.45" stroke-width="0.95" fill="none"/>
     </svg>
 
-    <!-- Scroll-Reverse Signature Balloon (follows upward scroll gently via JS rAF) -->
+    <!-- 3. Left-Center Small Light Marigold -->
+    <svg class="sd-balloon-float sd-hide-mobile" style="left: 16%; --dur: 30s; --delay: 0.8s; --drift: 16px; --max-op: 0.72;" width="48" height="78" viewBox="0 0 64 104" fill="none">
+        <ellipse cx="32" cy="34" rx="21.5" ry="27" fill="url(#sdBalMarigold)" stroke="#E9A52B" stroke-opacity="0.48" stroke-width="0.9"/>
+        <ellipse cx="23.5" cy="23" rx="5" ry="8.5" transform="rotate(-18 23.5 23)" fill="#FFFFFF" fill-opacity="0.66"/>
+        <polygon points="32,61 28.5,66 35.5,66" fill="#E9A52B" fill-opacity="0.56"/>
+        <path d="M32 66 Q35 79 30 91 T32 103" stroke="#B89152" stroke-opacity="0.44" stroke-width="0.95" fill="none"/>
+    </svg>
+
+    <!-- 4. Right-Center Large Warm Ivory -->
+    <svg class="sd-balloon-float sd-hide-mobile" style="left: 75%; --dur: 29s; --delay: -14s; --drift: -16px; --max-op: 0.76;" width="80" height="128" viewBox="0 0 64 104" fill="none">
+        <ellipse cx="32" cy="34" rx="22" ry="28" fill="url(#sdBalIvory)" stroke="#B89152" stroke-opacity="0.45" stroke-width="0.9"/>
+        <ellipse cx="23.5" cy="23" rx="5.5" ry="9.5" transform="rotate(-18 23.5 23)" fill="#FFFFFF" fill-opacity="0.74"/>
+        <polygon points="32,62 28.5,67 35.5,67" fill="#B89152" fill-opacity="0.55"/>
+        <path d="M32 67 Q29 80 35 91 T31 103" stroke="#B89152" stroke-opacity="0.44" stroke-width="0.95" fill="none"/>
+    </svg>
+
+    <!-- 5. Mid-Left Medium Soft Peach -->
+    <svg class="sd-balloon-float sd-hide-mobile" style="left: 29%; --dur: 26s; --delay: 3.5s; --drift: 18px; --max-op: 0.72;" width="60" height="96" viewBox="0 0 64 104" fill="none">
+        <ellipse cx="32" cy="34" rx="21.5" ry="27.5" fill="url(#sdBalPeach)" stroke="#D89268" stroke-opacity="0.45" stroke-width="0.9"/>
+        <ellipse cx="23.5" cy="23.5" rx="5" ry="8.5" transform="rotate(-17 23.5 23.5)" fill="#FFFFFF" fill-opacity="0.65"/>
+        <polygon points="32,61.5 28.5,66.5 35.5,66.5" fill="#D89268" fill-opacity="0.55"/>
+        <path d="M32 66.5 Q36 80 29 91 T33 103" stroke="#B89152" stroke-opacity="0.44" stroke-width="0.95" fill="none"/>
+    </svg>
+
+    <!-- 6. Center-Right Small Muted Rose -->
+    <svg class="sd-balloon-float" style="left: 62%; --dur: 32s; --delay: -6s; --drift: -14px; --max-op: 0.74;" width="46" height="74" viewBox="0 0 64 104" fill="none">
+        <ellipse cx="32" cy="34" rx="21.5" ry="27" fill="url(#sdBalRose)" stroke="#A9573F" stroke-opacity="0.44" stroke-width="0.9"/>
+        <ellipse cx="23.5" cy="23" rx="4.8" ry="8.5" transform="rotate(-18 23.5 23)" fill="#FFFFFF" fill-opacity="0.62"/>
+        <polygon points="32,61 28.5,66 35.5,66" fill="#A9573F" fill-opacity="0.52"/>
+        <path d="M32 66 Q29 79 34 91 T31 103" stroke="#B89152" stroke-opacity="0.44" stroke-width="0.95" fill="none"/>
+    </svg>
+
+    <!-- 7. Far-Right Small Champagne Gold -->
+    <svg class="sd-balloon-float sd-hide-mobile" style="left: 93%; --dur: 25s; --delay: 1.8s; --drift: -18px; --max-op: 0.74;" width="50" height="80" viewBox="0 0 64 104" fill="none">
+        <ellipse cx="32" cy="34" rx="21.5" ry="27" fill="url(#sdBalChampagne)" stroke="#B89152" stroke-opacity="0.48" stroke-width="0.9"/>
+        <ellipse cx="23.5" cy="23" rx="5" ry="8.5" transform="rotate(-18 23.5 23)" fill="#FFFFFF" fill-opacity="0.66"/>
+        <polygon points="32,61 28.5,66 35.5,66" fill="#B89152" fill-opacity="0.56"/>
+        <path d="M32 66 Q35 80 29 91 T33 103" stroke="#B89152" stroke-opacity="0.45" stroke-width="0.95" fill="none"/>
+    </svg>
+
+    <!-- 8. Mid-Center Medium Blush Pink -->
+    <svg class="sd-balloon-float sd-hide-mobile" style="left: 44%; --dur: 33s; --delay: 6.2s; --drift: 14px; --max-op: 0.70;" width="68" height="110" viewBox="0 0 64 104" fill="none">
+        <ellipse cx="32" cy="34" rx="21.5" ry="27.5" fill="url(#sdBalBlush)" stroke="#C98A7B" stroke-opacity="0.46" stroke-width="0.9"/>
+        <ellipse cx="23.5" cy="23.5" rx="5" ry="9" transform="rotate(-16 23.5 23.5)" fill="#FFFFFF" fill-opacity="0.65"/>
+        <polygon points="32,61.5 28,66.5 36,66.5" fill="#C98A7B" fill-opacity="0.55"/>
+        <path d="M32 66.5 Q36 80 30 91 T32 103" stroke="#B89152" stroke-opacity="0.44" stroke-width="0.95" fill="none"/>
+    </svg>
+
+    <!-- Scroll-Reverse Signature Balloon (slightly larger 70x112, clearer translucent depth) -->
     <div class="sd-reverse-balloon" id="sdReverseBalloon">
-        <svg width="48" height="82" viewBox="0 0 64 104" fill="none">
-            <ellipse cx="32" cy="34" rx="21" ry="27" fill="url(#sdBalChampagne)" stroke="#B89152" stroke-opacity="0.48" stroke-width="1"/>
-            <ellipse cx="24" cy="24" rx="4.5" ry="8" transform="rotate(-18 24 24)" fill="#FFFFFF" fill-opacity="0.62"/>
-            <polygon points="32,61 28,66 36,66" fill="#B89152" fill-opacity="0.50"/>
-            <path d="M32 66 Q36 80 29 90 T33 102" stroke="#B89152" stroke-opacity="0.42" stroke-width="1" fill="none"/>
+        <svg width="70" height="112" viewBox="0 0 64 104" fill="none">
+            <ellipse cx="32" cy="34" rx="22" ry="28" fill="url(#sdBalChampagne)" stroke="#B89152" stroke-opacity="0.56" stroke-width="0.95"/>
+            <ellipse cx="23.5" cy="23" rx="5.5" ry="9.5" transform="rotate(-18 23.5 23)" fill="#FFFFFF" fill-opacity="0.72"/>
+            <ellipse cx="42" cy="46" rx="2.5" ry="4" transform="rotate(15 42 46)" fill="#FFFFFF" fill-opacity="0.30"/>
+            <polygon points="32,62 28,67 36,67" fill="#B89152" fill-opacity="0.65"/>
+            <path d="M32 67 Q36 80 29 91 T33 103" stroke="#B89152" stroke-opacity="0.50" stroke-width="1" fill="none"/>
         </svg>
     </div>
 </div>

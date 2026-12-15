@@ -265,7 +265,7 @@
             const driftX = (Math.random() - 0.5) * 34;
             slot.el.style.left = x + '%';
             slot.el.style.top = y + '%';
-            slot.el.style.opacity = '0.55';
+            slot.el.style.opacity = '0.68';
             slot.el.style.transform = 'translate3d(0, 0, 0) scale(1)';
             slot.el.style.transition = 'transform 2.4s ease-out, opacity 2.4s ease-out';
             requestAnimationFrame(() => {
@@ -310,8 +310,8 @@
 
             if (reverseBalloon && !isMobile) {
                 if (delta < -6 && curY > 180) {
-                    reverseOpacity = 0.62;
-                    reverseTargetY = Math.max(-90, Math.min(20, reverseTargetY + delta * 0.25));
+                    reverseOpacity = 0.78;
+                    reverseTargetY = Math.max(-95, Math.min(20, reverseTargetY + delta * 0.25));
                     if (!rafRunning) {
                         rafRunning = true;
                         requestAnimationFrame(tickReverseBalloon);

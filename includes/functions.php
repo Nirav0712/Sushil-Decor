@@ -409,3 +409,124 @@ function get_celebration_theme(string $slug, string $name = ''): array
     return ['class' => 'sd-cat-theme-festive', 'label' => 'Sacred & Festive'];
 }
 
+/**
+ * Fetch active gallery images attached to a given service ID.
+ */
+function get_service_images(int $serviceId): array
+{
+    try {
+        $stmt = db()->prepare('
+            SELECT id, service_id, image_path, alt_text, caption, is_primary, sort_order
+            FROM service_images
+            WHERE service_id = ? AND status = "active"
+            ORDER BY is_primary DESC, sort_order ASC, id ASC
+        ');
+        $stmt->execute([$serviceId]);
+        return $stmt->fetchAll();
+    } catch (Throwable $e) {
+        return [];
+    }
+}
+
+/**
+ * Split newline-delimited admin text into clean trimmed non-empty list items.
+ *
+ * @return array<int, string>
+ */
+function parse_multiline_items(?string $text): array
+{
+    if ($text === null || trim($text) === '') {
+        return [];
+    }
+    $lines = preg_split("/\r\n|\n|\r/", $text) ?: [];
+    $clean = [];
+    foreach ($lines as $line) {
+        $t = trim($line);
+        if ($t !== '') {
+            $clean[] = $t;
+        }
+    }
+    return $clean;
+}
+
+/**
+ * Decode JSON FAQs safely into valid question/answer pairs.
+ *
+ * @return array<int, array{question: string, answer: string}>
+ */
+function parse_service_faqs(?string $json): array
+{
+    if ($json === null || trim($json) === '') {
+        return [];
+    }
+    $decoded = json_decode($json, true);
+    if (!is_array($decoded)) {
+        return [];
+    }
+    $valid = [];
+    foreach ($decoded as $item) {
+        if (!is_array($item)) {
+            continue;
+        }
+        $q = trim((string) ($item['question'] ?? ''));
+        $a = trim((string) ($item['answer'] ?? ''));
+        if ($q !== '' && $a !== '') {
+            $valid[] = ['question' => $q, 'answer' => $a];
+        }
+    }
+    return $valid;
+}
+
+/**
+ * Fetch a single dynamic service by URL slug (with gallery images, cities, and FAQs).
+ * Unpublished ('inactive' / draft) services are never exposed unless $includeDrafts is true (admin preview).
+ */
+function get_service_by_slug(string $slug, bool $includeDrafts = false): ?array
+{
+    $cleanSlug = trim($slug);
+    if ($cleanSlug === '') {
+        return null;
+    }
+
+    try {
+        $sql = '
+            SELECT s.*, ec.name AS category_name, ec.slug AS category_slug
+            FROM services s
+            LEFT JOIN event_categories ec ON ec.id = s.event_category_id
+            WHERE s.slug = ?';
+        if (!$includeDrafts) {
+            $sql .= ' AND s.status = "active"';
+        }
+        $sql .= ' LIMIT 1';
+
+        $stmt = db()->prepare($sql);
+        $stmt->execute([$cleanSlug]);
+        $service = $stmt->fetch();
+        if (!$service) {
+            return null;
+        }
+
+        $serviceId = (int) $service['id'];
+        $service['images'] = get_service_images($serviceId);
+        $service['faqs'] = parse_service_faqs($service['faqs_json'] ?? null);
+        $service['included_list'] = parse_multiline_items($service['included_details'] ?? null);
+        $service['features_list'] = parse_multiline_items($service['key_features'] ?? null);
+        $service['why_choose_list'] = parse_multiline_items($service['why_choose_us'] ?? null);
+
+        $cityStmt = db()->prepare('
+            SELECT c.id, c.name, c.slug, c.state, sc.custom_starting_price
+            FROM service_cities sc
+            INNER JOIN cities c ON c.id = sc.city_id
+            WHERE sc.service_id = ? AND sc.status = "active" AND sc.is_available = 1 AND c.status = "active"
+            ORDER BY c.sort_order ASC, c.name ASC
+        ');
+        $cityStmt->execute([$serviceId]);
+        $service['cities'] = $cityStmt->fetchAll();
+
+        return $service;
+    } catch (Throwable $e) {
+        return null;
+    }
+}
+
+
