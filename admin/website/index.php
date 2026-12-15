@@ -12,9 +12,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = (string) ($_POST['action'] ?? 'save_all');
 
     if ($action === 'save_all') {
+        $typeStmt = $pdo->query('SELECT setting_key, value_type FROM website_settings')->fetchAll(PDO::FETCH_KEY_PAIR);
         $upd = $pdo->prepare('UPDATE website_settings SET setting_value = ? WHERE setting_key = ?');
         foreach ($_POST['settings'] ?? [] as $key => $val) {
-            $upd->execute([trim((string) $val), (string) $key]);
+            $k = (string) $key;
+            $v = trim((string) $val);
+            if (($typeStmt[$k] ?? 'text') === 'image' && $v !== '') {
+                // Only permit clean relative local media paths for image settings
+                if (str_contains($v, '..') || !preg_match('#^(uploads|assets)/[a-zA-Z0-9/_.-]+$#', $v)) {
+                    $error = 'Invalid relative image path for ' . $k . '.';
+                    continue;
+                }
+            }
+            $upd->execute([$v, $k]);
         }
 
         // Handle secure image uploads for value_type = 'image' keys (e.g. owner_photo)

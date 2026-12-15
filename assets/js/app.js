@@ -190,6 +190,7 @@
                     return;
                 }
                 submitBtn.dataset.submitting = '1';
+                submitBtn.dataset.origHtml = submitBtn.innerHTML;
                 submitBtn.disabled = true;
                 submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Submitting...';
             }
@@ -197,6 +198,18 @@
 
         form.querySelectorAll('input[name="customer_phone"]').forEach((el) => {
             el.addEventListener('input', () => el.setCustomValidity(''));
+        });
+    });
+
+    // Restore submit button state if returning via browser bfcache
+    window.addEventListener('pageshow', (event) => {
+        if (!event.persisted) return;
+        document.querySelectorAll('form.sd-validate-form button[type="submit"]').forEach((btn) => {
+            btn.disabled = false;
+            delete btn.dataset.submitting;
+            if (btn.dataset.origHtml) {
+                btn.innerHTML = btn.dataset.origHtml;
+            }
         });
     });
 
@@ -240,6 +253,7 @@
         }
 
         const spawnScrollParticle = () => {
+            if (document.hidden) return;
             const now = performance.now();
             if (now - lastParticleAt < (isMobile ? 750 : 380)) return;
             const slot = particles.find((p) => !p.active);
@@ -269,7 +283,10 @@
         let rafRunning = false;
 
         const tickReverseBalloon = () => {
-            if (!reverseBalloon) return;
+            if (!reverseBalloon || document.hidden) {
+                rafRunning = false;
+                return;
+            }
             reverseCurrentY += (reverseTargetY - reverseCurrentY) * 0.08;
             const swayX = Math.sin(performance.now() / 650) * 8;
             reverseBalloon.style.opacity = String(reverseOpacity);
